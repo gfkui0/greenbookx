@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Зелёный справочник — онлайн-энциклопедия и помощник для садоводов и дачников. Информация о растениях, уходе, болезнях, сезонных работах." />
+    <meta name="keywords" content="садоводство, растения, дача, огород, энциклопедия растений, уход за растениями, болезни растений" />
+    <meta property="og:title" content="Зелёный справочник — для садовода и дачника" />
+    <meta property="og:description" content="Онлайн-энциклопедия растений, сезонный календарь, дневник садовода и защита растений." />
+    <title>Зелёный справочник — онлайн-энциклопедия для садоводов</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --clr-bg: #f7f5ef;
+            --clr-bg2: #eef0e8;
+            --clr-surface: #ffffff;
+            --clr-border: #d6dbc8;
+            --clr-text: #2c3320;
+            --clr-text-muted: #6b7a56;
+            --clr-primary: #3d6b2c;
+            --clr-primary-light: #5a9447;
+            --clr-primary-pale: #d4e8c5;
+            --clr-accent: #c8793a;
+            --clr-accent-light: #e8a062;
+            --clr-good: #4a9e4a;
+            --clr-bad: #c94040;
+            --clr-neutral: #9aab88;
+            --clr-shadow: rgba(60, 80, 40, 0.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --transition: 0.3s ease;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --clr-bg: #1a1f14;
+            --clr-bg2: #232b1a;
+            --clr-surface: #2a3320;
+            --clr-border: #3d4e2c;
+            --clr-text: #e8eddc;
+            --clr-text-muted: #9aab7e;
+            --clr-primary: #7abf5c;
+            --clr-primary-light: #9ad47a;
+            --clr-primary-pale: #2a4020;
+            --clr-accent: #e8a062;
+            --clr-accent-light: #f0bc88;
+            --clr-shadow: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--clr-bg);
+            color: var(--clr-text);
+            line-height: 1.72;
+            font-size: 16px;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        footer { margin-top: auto; }
+        :root { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+        p, li { line-height: 1.75; }
+        section:not(.hero) { border-top: 1px solid var(--clr-border); }
+        img { max-width: 100%; display: block; }
+        a { color: var(--clr-primary); text-decoration: none; transition: color var(--transition); }
+        a:hover { color: var(--clr-primary-light); }
+        ul { list-style: none; }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; }
+        h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+        h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+        h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+        .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 80px 0; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--clr-text);
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--clr-primary), transparent);
+            margin-top: 8px;
+        }
+
+        header {
+            background: var(--clr-surface);
+            border-bottom: 1px solid var(--clr-border);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            box-shadow: 0 2px 12px var(--clr-shadow);
+            transition: background var(--transition);
+        }
+        .header-inner {
+            display: flex; align-items: center; gap: 16px; padding: 14px 24px;
+            max-width: 1260px; margin: 0 auto; flex-wrap: nowrap;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+            color: var(--clr-primary); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+        }
+        .logo-icon { font-size: 1.8rem; }
+        nav { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; min-width: 0; overflow: hidden; }
+        nav a {
+            padding: 7px 11px; border-radius: 30px; font-size: 0.85rem; font-weight: 600;
+            color: var(--clr-text-muted); transition: all var(--transition); cursor: pointer;
+            white-space: nowrap;
+        }
+        nav a:hover, nav a.active { background: var(--clr-primary-pale); color: var(--clr-primary); }
+        .header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-shrink: 0; }
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--clr-bg2);
+            border: 1.5px solid var(--clr-border);
+            border-radius: 999px;
+            cursor: pointer;
+            color: var(--clr-text);
+            box-shadow: 0 6px 18px var(--clr-shadow);
+            transition: all var(--transition);
+            font-size: 1.15rem;
+        }
+        .nav-toggle:hover { background: var(--clr-primary-pale); border-color: var(--clr-primary); transform: translateY(-1px); }
+        .theme-btn {
+            background: var(--clr-bg2); border: 1.5px solid var(--clr-border); border-radius: 999px;
+            padding: 7px 14px; cursor: pointer; font-size: 1.1rem; transition: all var(--transition); color: var(--clr-text);
+            box-shadow: 0 6px 18px var(--clr-shadow); line-height: 1; vertical-align: middle;
+        }
+        .theme-btn:hover { background: var(--clr-primary-pale); border-color: var(--clr-primary); transform: translateY(-1px); }
+        .auth-btn {
+            background: var(--clr-primary); color: white; border: none; border-radius: 999px; padding: 7px 18px;
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all var(--transition);
+            box-shadow: 0 8px 18px rgba(61,107,44,0.22); line-height: 1.72; vertical-align: middle;
+        }
+        .auth-btn:hover { background: var(--clr-primary-light); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(61,107,44,0.26); }
+        .btn-primary, .btn-outline, .logout-btn, .diary-delete-btn, .garden-remove-btn, .testimonial-delete-btn, .modal-close, .task-filter-pill, .garden-cat-pill, .treatment-tab, .cat-pill, .cal-month, .filter-select, .combobox-input, .review-textarea, .contact-form input, .contact-form textarea, .form-input, .diary-date-picker input[type="date"], .calendar-controls select {
+            border-radius: 999px;
+        }
+        .btn-primary, .btn-outline {
+            box-shadow: 0 8px 18px var(--clr-shadow);
+        }
+        .btn-primary:hover, .btn-outline:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary:focus-visible, .btn-outline:focus-visible, .theme-btn:focus-visible, .nav-toggle:focus-visible, .auth-btn:focus-visible, .logout-btn:focus-visible, .task-filter-pill:focus-visible, .garden-cat-pill:focus-visible, .treatment-tab:focus-visible, .filter-select:focus-visible, .combobox-input:focus-visible, .form-input:focus-visible, .review-textarea:focus-visible, .contact-form input:focus-visible, .contact-form textarea:focus-visible {
+            outline: 3px solid rgba(122,191,92,0.35);
+            outline-offset: 2px;
+        }
+        .user-greeting { font-size: 0.9rem; font-weight: 600; color: var(--clr-text); display: flex; align-items: center; gap: 8px; }
+        .logout-btn { background: transparent; border: 1.5px solid var(--clr-border); border-radius: 30px; padding: 7px 14px; cursor: pointer; font-size: 0.8rem; color: var(--clr-text-muted); transition: all var(--transition); line-height: 1.72; }
+        .logout-btn:hover { background: var(--clr-bg2); color: var(--clr-text); }
+
+        .page { display: none; }
+        .page.active { display: block; flex: 1 0 auto; }
+
+        .hero {
+            background: linear-gradient(135deg, var(--clr-bg) 0%, var(--clr-bg2) 100%);
+            padding: 100px 0 80px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: radial-gradient(circle at 80% 20%, rgba(90,148,71,0.12) 0%, transparent 50%),
+            radial-gradient(circle at 20% 80%, rgba(200,121,58,0.08) 0%, transparent 50%);
+        }
+        .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px; background: var(--clr-primary-pale);
+            color: var(--clr-primary); border-radius: 30px; padding: 5px 14px; font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 20px;
+        }
+        .hero h1 { margin-bottom: 18px; color: var(--clr-text); }
+        .hero h1 em { font-style: italic; color: var(--clr-primary); }
+        .hero-sub { font-size: 1.1rem; color: var(--clr-text-muted); margin-bottom: 36px; max-width: 480px; }
+        .hero-search-wrap { position: relative; max-width: 500px; }
+        .hero-search {
+            width: 100%; padding: 16px 60px 16px 22px; border: 2px solid var(--clr-border); border-radius: 50px;
+            font-family: var(--font-body); font-size: 1rem; background: var(--clr-surface); color: var(--clr-text);
+            outline: none; box-shadow: 0 4px 20px var(--clr-shadow); transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .hero-search:focus { border-color: var(--clr-primary); box-shadow: 0 4px 20px rgba(61,107,44,0.25); }
+        .hero-search-btn {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: var(--clr-primary); color: white; border: none; border-radius: 50%; width: 44px; height: 44px;
+            cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+            transition: background var(--transition), transform var(--transition);
+        }
+        .hero-search-btn:hover { background: var(--clr-primary-light); transform: translateY(-50%) scale(1.05); }
+        .hero-stats { display: flex; gap: 32px; margin-top: 36px; }
+        .hero-stat .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--clr-primary); }
+        .hero-stat .lbl { font-size: 0.82rem; color: var(--clr-text-muted); }
+        .hero-illustration { display: flex; justify-content: center; align-items: center; }
+        .hero-svg-wrap { width: min(420px, 100%); position: relative; }
+        .hero-svg-wrap svg { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(60,100,30,0.2)); }
+
+        .categories-strip {
+            background: var(--clr-surface); border-top: 1px solid var(--clr-border);
+            border-bottom: 1px solid var(--clr-border); padding: 24px 0;
+        }
+        .categories-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .categories-list::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 50px;
+            background: var(--clr-bg2); border: 1.5px solid var(--clr-border); font-size: 0.9rem; font-weight: 600;
+            white-space: nowrap; cursor: pointer; transition: all var(--transition); color: var(--clr-text);
+        }
+        .cat-pill:hover, .cat-pill.active {
+            background: var(--clr-primary); border-color: var(--clr-primary); color: white;
+            transform: translateY(-2px); box-shadow: 0 6px 16px rgba(61,107,44,0.25);
+        }
+        .cat-pill .icon { font-size: 1.2rem; }
+
+        .seasonal-now { background: var(--clr-bg2); }
+        .tasks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .task-card {
+            background: var(--clr-surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--clr-border);
+            position: relative; overflow: hidden; transition: transform var(--transition), box-shadow var(--transition);
+            animation: fadeUp 0.5s ease both;
+        }
+        .task-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--clr-shadow); }
+        .task-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .task-card.seed::before { background: #7cb87c; }
+        .task-card.care::before { background: #5a9edb; }
+        .task-card.harvest::before { background: #e8a062; }
+        .task-card.prep::before { background: #c07fdb; }
+        .task-type {
+            display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; padding: 4px 10px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .task-type.seed { background: #e8f5e8; color: #3a8c3a; }
+        .task-type.care { background: #e0effa; color: #2874b0; }
+        .task-type.harvest { background: #fdf0e0; color: #b06020; }
+        .task-type.prep { background: #f5e8fc; color: #8040b0; }
+
+        .plant-of-day-wrap {
+            display: grid; grid-template-columns: 1fr 1.8fr; gap: 48px; align-items: center;
+            background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: 24px;
+            padding: 48px; overflow: hidden; position: relative;
+        }
+        .pod-badge { position: absolute; top: 24px; right: 24px; background: var(--clr-accent); color: white; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 14px; border-radius: 30px; }
+        .pod-img { aspect-ratio: 1; border-radius: 20px; background: linear-gradient(135deg, #c8e6b0, #85c46e); display: flex; align-items: center; justify-content: center; font-size: 7rem; }
+        .pod-latin { font-style: italic; color: var(--clr-text-muted); margin-bottom: 12px; font-size: 0.95rem; }
+        .pod-desc { color: var(--clr-text-muted); margin-bottom: 24px; line-height: 1.8; }
+        .pod-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .pod-tag { background: var(--clr-bg2); border: 1px solid var(--clr-border); border-radius: 20px; padding: 4px 12px; font-size: 0.82rem; color: var(--clr-text-muted); }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px; background: var(--clr-primary); color: white;
+            padding: 12px 26px; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 700;
+            border: none; cursor: pointer; transition: all var(--transition); text-decoration: none;
+        }
+        .btn-primary:hover { background: var(--clr-primary-light); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(61,107,44,0.3); color: white; }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--clr-primary);
+            padding: 11px 24px; border-radius: 50px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 700;
+            border: 2px solid var(--clr-primary); cursor: pointer; transition: all var(--transition); text-decoration: none;
+        }
+        .btn-outline:hover { background: var(--clr-primary-pale); transform: translateY(-2px); }
+
+        .enc-section { background: var(--clr-bg); }
+        .filters-bar {
+            display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; padding: 20px;
+            background: var(--clr-surface); border-radius: var(--radius); border: 1px solid var(--clr-border);
+        }
+        .filter-select {
+            padding: 9px 16px; border: 1.5px solid var(--clr-border); border-radius: 30px; background: var(--clr-bg2);
+            color: var(--clr-text); font-family: var(--font-body); font-size: 0.88rem; cursor: pointer; outline: none;
+            transition: border-color var(--transition);
+        }
+        .filter-select:focus { border-color: var(--clr-primary); }
+        .plants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+        
+        .plant-card {
+            background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius);
+            overflow: hidden; cursor: pointer; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            animation: fadeUp 0.5s ease both;
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .plant-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px var(--clr-shadow); border-color: var(--clr-primary-light); }
+        .plant-card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; background: linear-gradient(135deg, var(--clr-bg2), var(--clr-primary-pale)); flex-shrink: 0; }
+        .plant-card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .plant-card-name { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 2px; line-height: 1.2; }
+        .plant-card-latin { font-style: italic; font-size: 0.8rem; color: var(--clr-text-muted); margin-bottom: 12px; min-height: 1.2rem; }
+        .plant-meta { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        .plant-meta-item { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--clr-text-muted); }
+        .difficulty { display: inline-flex; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-top: auto; align-self: flex-start; }
+        
+        .difficulty.easy { background: #e8f5e8; color: #3a8c3a; }
+        .difficulty.medium { background: #fdf0e0; color: #b06020; }
+        .difficulty.hard { background: #fce8e8; color: #a03030; }
+
+        .calendar-section { background: var(--clr-bg2); }
+        .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+        .cal-month {
+            background: var(--clr-surface); border: 1.5px solid var(--clr-border); border-radius: var(--radius-sm);
+            padding: 14px 16px; cursor: pointer; transition: all var(--transition); text-align: center;
+        }
+        .cal-month:hover, .cal-month.active { background: var(--clr-primary); border-color: var(--clr-primary); color: white; transform: scale(1.04); box-shadow: 0 8px 20px rgba(61,107,44,0.25); }
+        .cal-month .month-num { font-size: 0.75rem; opacity: 0.6; }
+        .cal-month .month-name { font-family: var(--font-display); font-size: 1rem; }
+        .cal-detail { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 32px; display: none; }
+        .cal-detail.visible { display: block; animation: fadeUp 0.4s ease; }
+        .cal-tasks-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        .cal-task { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: var(--radius-sm); background: var(--clr-bg2); font-size: 0.88rem; }
+        .cal-task-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+        .dot-seed { background: #5ab85a; } .dot-care { background: #5a9edb; } .dot-harvest { background: #e8a062; } .dot-prep { background: #c07fdb; }
+
+        .testimonials { background: var(--clr-bg2); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .testimonial-card {
+            background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius);
+            padding: 28px; transition: transform var(--transition), box-shadow var(--transition);
+            animation: fadeUp 0.5s ease both; position: relative;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px var(--clr-shadow); }
+        .testimonial-quote { font-size: 2.5rem; line-height: 1; color: var(--clr-primary-pale); font-family: var(--font-display); margin-bottom: 12px; }
+        [data-theme="dark"] .testimonial-quote { color: var(--clr-primary); opacity: 0.4; }
+        .testimonial-text { color: var(--clr-text-muted); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--clr-primary-pale); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+        .author-name { font-weight: 700; font-size: 0.92rem; }
+        .author-role { font-size: 0.8rem; color: var(--clr-text-muted); }
+        .stars { color: #f0a030; font-size: 0.85rem; }
+        .testimonial-delete-btn {
+            position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid var(--clr-border);
+            border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center; color: var(--clr-text-muted);
+            transition: all var(--transition);
+        }
+        .testimonial-delete-btn:hover { background: var(--clr-bad); color: white; border-color: var(--clr-bad); }
+
+        .review-form-container { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 32px; margin-bottom: 40px; }
+        .rating-input { display: flex; gap: 6px; margin: 12px 0; flex-direction: row-reverse; justify-content: flex-end; }
+        .rating-input input { display: none; }
+        .rating-input label { font-size: 1.5rem; cursor: pointer; color: #ccc; transition: color 0.2s; }
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label { color: #f0a030; }
+        .review-textarea { width: 100%; padding: 12px; border: 1.5px solid var(--clr-border); border-radius: var(--radius-sm); background: var(--clr-bg2); color: var(--clr-text); font-family: var(--font-body); font-size: 0.9rem; resize: vertical; min-height: 100px; }
+        .review-textarea:focus { border-color: var(--clr-primary); outline: none; }
+
+        .garden-section { background: var(--clr-bg); }
+        .garden-empty { color: var(--clr-text-muted); font-size: 1rem; text-align: center; padding: 60px 0; }
+        .garden-categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+        .garden-cat-pill { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--clr-border); background: var(--clr-surface); font-size: 0.85rem; cursor: pointer; transition: all var(--transition); }
+        .garden-cat-pill.active { background: var(--clr-primary); border-color: var(--clr-primary); color: white; }
+        .garden-plant-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 20px; transition: all var(--transition); position: relative; }
+        .garden-plant-card:hover { box-shadow: 0 12px 30px var(--clr-shadow); transform: translateY(-3px); }
+        .garden-plant-header { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+        .garden-plant-emoji { font-size: 2.8rem; }
+        .garden-plant-name { font-family: var(--font-display); font-size: 1.2rem; }
+        .garden-plant-date { font-size: 0.8rem; color: var(--clr-text-muted); }
+        .garden-progress-bar { height: 6px; background: var(--clr-bg2); border-radius: 3px; margin: 12px 0; overflow: hidden; }
+        .garden-progress-fill { height: 100%; background: var(--clr-primary); border-radius: 3px; transition: width 0.5s ease; }
+        .garden-remove-btn { position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid var(--clr-border); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; color: var(--clr-text-muted); transition: all var(--transition); }
+        .garden-remove-btn:hover { background: var(--clr-bad); color: white; border-color: var(--clr-bad); }
+
+        .diary-delete-btn {
+            background: transparent; border: 1px solid var(--clr-border); border-radius: 50%;
+            width: 30px; height: 30px; cursor: pointer; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--clr-text-muted); transition: all var(--transition); flex-shrink: 0;
+        }
+        .diary-delete-btn:hover { background: var(--clr-bad); color: white; border-color: var(--clr-bad); }
+
+        .contacts-section { background: var(--clr-bg2); }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .contact-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 32px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+        .contact-icon { width: 44px; height: 44px; background: var(--clr-primary-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .contact-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--clr-text-muted); margin-bottom: 3px; font-weight: 700; }
+        .contact-value { font-weight: 600; font-size: 0.95rem; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--clr-border); border-radius: var(--radius-sm); background: var(--clr-bg2); color: var(--clr-text); font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 14px; outline: none; transition: border-color var(--transition); }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--clr-primary); }
+        .contact-form textarea { height: 100px; resize: vertical; }
+
+        /* Обновленные стили футера */
+        footer { 
+            background: var(--clr-bg2); 
+            color: var(--clr-text); 
+            padding: 30px 0 20px; 
+            border-top: 1px solid var(--clr-border); 
+        }
+        [data-theme="dark"] footer { background: var(--clr-bg2); }
+        
+        .compact-footer { text-align: center; }
+        
+        .footer-logo { 
+            font-family: var(--font-display); 
+            font-size: 1.4rem; 
+            color: var(--clr-primary); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 16px; 
+            font-weight: 700; 
+        }
+        
+        .footer-links-inline { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+            margin-bottom: 20px; 
+        }
+        
+        .footer-link { 
+            font-size: 0.88rem; 
+            color: var(--clr-text-muted); 
+            transition: color var(--transition); 
+        }
+        
+        .footer-link:hover { color: var(--clr-primary); }
+        
+        .footer-separator { 
+            color: var(--clr-border); 
+            user-select: none; 
+        }
+        
+        .footer-bottom { 
+            text-align: center; 
+            border-top: 1px solid var(--clr-border); 
+            padding-top: 16px; 
+            font-size: 0.88rem; 
+            color: var(--clr-text-muted); 
+        }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.visible { opacity: 1; pointer-events: all; }
+        .modal { background: var(--clr-surface); border-radius: var(--radius); max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 40px; position: relative; transform: translateY(20px); transition: transform 0.3s ease; color: var(--clr-text); }
+        .modal-overlay.visible .modal { transform: translateY(0); }
+        .modal-close { position: absolute; top: 16px; right: 16px; background: var(--clr-bg2); border: 1px solid var(--clr-border); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--clr-text-muted); transition: all var(--transition); }
+        .modal-close:hover { background: var(--clr-primary); color: white; }
+        .modal h2 { font-size: 1.5rem; margin-bottom: 20px; color: var(--clr-primary); }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+        .form-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--clr-border); border-radius: var(--radius-sm); background: var(--clr-bg2); color: var(--clr-text); font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color var(--transition); }
+        .form-input:focus { border-color: var(--clr-primary); }
+        .error-msg { color: var(--clr-bad); font-size: 0.8rem; margin-top: 4px; display: none; }
+
+        #plantModalContent { max-width: 680px; padding: 32px; }
+        #plantModalContent .plant-detail-header { display: flex; gap: 24px; align-items: center; margin-bottom: 16px; }
+        #plantModalContent .plant-detail-img { width: 120px; height: 120px; font-size: 4rem; border-radius: 16px; background: var(--clr-primary-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        #plantModalContent h2 { font-size: 1.8rem; margin-bottom: 4px; color: var(--clr-text); }
+        #plantModalContent .plant-chars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+        #plantModalContent p { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.6; }
+        #plantModalContent h3 { margin: 16px 0 8px; font-size: 1.2rem; color: var(--clr-text); font-family: var(--font-display); }
+        #plantModalContent .timeline-bar { margin: 8px 0; }
+        #plantModalContent .plant-char { background: var(--clr-bg2); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+
+        .hidden { display: none !important; }
+        .calendar-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+        .calendar-controls select { padding: 8px 14px; border-radius: 20px; border: 1px solid var(--clr-border); background: var(--clr-surface); color: var(--clr-text); font-family: var(--font-body); }
+        .calendar-task-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .task-filter-pill { padding: 5px 14px; border-radius: 20px; border: 1px solid var(--clr-border); background: var(--clr-surface); font-size: 0.8rem; cursor: pointer; transition: all var(--transition); }
+        .task-filter-pill.active { background: var(--clr-primary); border-color: var(--clr-primary); color: white; }
+
+        .timeline-bar { display: flex; gap: 2px; margin: 12px 0; }
+        .timeline-cell { flex: 1; text-align: center; font-size: 0.65rem; padding: 4px 2px; border-radius: 4px; background: var(--clr-bg2); color: var(--clr-text-muted); }
+        .timeline-cell.active { background: var(--clr-primary); color: white; }
+        .timeline-label { font-size: 0.8rem; font-weight: 700; color: var(--clr-text-muted); margin-bottom: 4px; }
+
+        .combobox-container {
+            position: relative;
+            width: 260px;
+            max-width: 100%;
+        }
+        .combobox-container .combobox-input {
+            width: 100%;
+            padding: 9px 16px;
+            border: 1.5px solid var(--clr-border);
+            border-radius: 30px;
+            background: var(--clr-bg2);
+            color: var(--clr-text);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color var(--transition);
+            cursor: text;
+        }
+        .combobox-container .combobox-input:focus {
+            border-color: var(--clr-primary);
+        }
+        .combobox-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-top: none;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            max-height: 260px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--clr-shadow);
+            display: none;
+        }
+        .combobox-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background var(--transition);
+            color: var(--clr-text);
+        }
+        .combobox-item:hover {
+            background: var(--clr-primary-pale);
+        }
+        .combobox-item.selected {
+            background: var(--clr-primary);
+            color: white;
+        }
+        .combobox-group {
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--clr-text-muted);
+            background: var(--clr-bg2);
+            border-top: 1px solid var(--clr-border);
+            pointer-events: none;
+        }
+        .combobox-no-results {
+            padding: 12px 16px;
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+        }
+        .empty-state-card {
+            background: linear-gradient(135deg, var(--clr-surface), var(--clr-bg2));
+            border: 1px solid var(--clr-border);
+            border-radius: 24px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--clr-shadow);
+        }
+        .empty-state-card h3 { margin-bottom: 10px; }
+        .empty-state-card p { color: var(--clr-text-muted); margin-bottom: 18px; }
+        .empty-state-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .meta-tooltip { position: relative; cursor: help; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes leafFly { 0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; } 100% { transform: translate(-60px, -80px) rotate(720deg) scale(0); opacity: 0; } }
+        .leaf-anim { position: absolute; pointer-events: none; font-size: 1.2rem; animation: leafFly 1s ease-out forwards; }
+
+        .diary-section { background: var(--clr-bg); }
+        .diary-date-picker { display: flex; gap: 12px; align-items: center; margin-bottom: 32px; flex-wrap: wrap; }
+        .diary-date-picker input[type="date"] { padding: 10px 16px; border: 1.5px solid var(--clr-border); border-radius: 30px; background: var(--clr-surface); color: var(--clr-text); font-family: var(--font-body); font-size: 0.95rem; }
+        .diary-entry {
+            background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-sm);
+            padding: 12px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px;
+            transition: all var(--transition); position: relative;
+        }
+        .diary-entry:hover { box-shadow: 0 4px 14px var(--clr-shadow); }
+        .diary-entry.done { opacity: 0.6; text-decoration: line-through; }
+        .diary-entry input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--clr-primary); flex-shrink: 0; }
+        .diary-task-text { flex: 1; font-size: 0.9rem; }
+        .diary-task-type { font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 12px; white-space: nowrap; }
+        .pests-section { background: var(--clr-bg2); }
+        .pest-card { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; position: relative; overflow: hidden; }
+        .pest-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
+        .pest-card.danger-high::before { background: #c94040; }
+        .pest-card.danger-medium::before { background: #e8a062; }
+        .pest-card.danger-low::before { background: #9aab88; }
+        .pest-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .pest-emoji { font-size: 2.2rem; }
+        .pest-name { font-family: var(--font-display); font-size: 1.2rem; }
+        .treatment-tabs { display: flex; gap: 6px; margin: 12px 0; }
+        .treatment-tab { padding: 5px 12px; border-radius: 20px; border: 1px solid var(--clr-border); background: var(--clr-bg2); cursor: pointer; font-size: 0.8rem; transition: all var(--transition); }
+        .treatment-tab.active { background: var(--clr-primary); border-color: var(--clr-primary); color: white; }
+        .treatment-content { background: var(--clr-bg2); padding: 12px; border-radius: var(--radius-sm); font-size: 0.9rem; margin-top: 8px; }
+
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-illustration { display: none; }
+            .contacts-grid { grid-template-columns: 1fr; }
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); }
+            .combobox-container { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 56px 0; }
+            .logo span:not(.logo-icon) { display: none; } 
+            .header-inner { padding: 12px 16px; gap: 8px; position: relative; }
+            .nav-toggle { display: inline-flex; }
+            nav.site-nav {
+                position: fixed;
+                top: 72px;
+                left: 16px;
+                right: 16px;
+                background: var(--clr-surface);
+                border: 1px solid var(--clr-border);
+                border-radius: 22px;
+                box-shadow: 0 20px 50px var(--clr-shadow);
+                padding: 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                z-index: 1000;
+                transform: translateY(-12px) scale(0.98);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity var(--transition), transform var(--transition);
+                max-height: calc(100vh - 92px);
+                overflow: auto;
+            }
+            body.nav-open nav.site-nav {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0) scale(1);
+            }
+            nav.site-nav a { padding: 12px 14px; }
+            .nav-backdrop {
+                position: fixed;
+                inset: 0;
+                background: transparent;
+                z-index: 890; 
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity var(--transition);
+            }
+            body.nav-open .nav-backdrop { opacity: 1; background: rgba(0,0,0,0.35); pointer-events: auto; }
+            .plant-of-day-wrap { grid-template-columns: 1fr; padding: 28px; }
+            .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+            .cal-tasks-list { grid-template-columns: 1fr; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+            #plantModalContent .plant-chars { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 60px 0 50px; }
+            .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo" onclick="navigateTo('home'); return false;"><span class="logo-icon">🌿</span><span>Зелёный справочник</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <nav class="site-nav" id="siteNav">
+            <a href="#" data-page="home" class="active" onclick="navigateTo('home'); return false;">Главная</a>
+            <a href="#" data-page="encyclopedia" onclick="navigateTo('encyclopedia'); return false;">Энциклопедия</a>
+            <a href="#" data-page="calendar" onclick="navigateTo('calendar'); return false;">Календарь</a>
+            <a href="#" data-page="diary" onclick="navigateTo('diary'); return false;">Дневник</a>
+            <a href="#" data-page="pests" onclick="navigateTo('pests'); return false;">Болезни</a>
+            <a href="#" data-page="garden" onclick="navigateTo('garden'); return false;">Мой сад</a>
+            <a href="#" data-page="testimonials" onclick="navigateTo('testimonials'); return false;">Отзывы</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-btn" id="themeBtn">🌙</button>
+            <div id="authArea"></div>
+        </div>
+    </div>
+</header>
+<div class="nav-backdrop" id="navBackdrop" onclick="closeMobileNav()"></div>
+
+<div id="page-home" class="page active">
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <div class="hero-badge">🌱 Садовый сезон 2026</div>
+                    <h1>Ваш личный помощник по <em>садоводству</em></h1>
+                    <p class="hero-sub">Энциклопедия растений, сезонный календарь, дневник, защита от болезней и вредителей — всё в одном месте.</p>
+                    <div class="hero-search-wrap">
+                        <input type="search" class="hero-search" id="heroSearch" placeholder="Найдите растение, болезнь или совет…" />
+                        <button class="hero-search-btn" aria-label="Поиск">🔍</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="num">50</div><div class="lbl">растений в базе</div></div>
+                        <div class="hero-stat"><div class="num">100</div><div class="lbl">болезней и вредителей</div></div>
+                    </div>
+                </div>
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="hero-svg-wrap">
+                        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="bg-grad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#d4e8c5" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#f7f5ef" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="210" cy="210" r="200" fill="url(#bg-grad)"/>
+                            <ellipse cx="210" cy="170" rx="90" ry="140" fill="#5a9447" fill-opacity="0.85" transform="rotate(-20,210,170)"/>
+                            <line x1="210" y1="70" x2="200" y2="300" stroke="#3d6b2c" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="200" y1="130" x2="150" y2="110" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+                            <line x1="198" y1="160" x2="155" y2="145" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+                            <line x1="200" y1="190" x2="165" y2="185" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+                            <line x1="204" y1="220" x2="178" y2="220" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+                            <ellipse cx="310" cy="220" rx="55" ry="85" fill="#7abf5c" fill-opacity="0.75" transform="rotate(30,310,220)"/>
+                            <line x1="310" y1="155" x2="302" y2="290" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="170" cy="290" r="28" fill="#e8f5c8" stroke="#5a9447" stroke-width="2"/>
+                            <circle cx="170" cy="290" r="12" fill="#c8793a" fill-opacity="0.9"/>
+                            <ellipse cx="170" cy="258" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(0,170,258)"/>
+                            <ellipse cx="195" cy="268" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(51,195,268)"/>
+                            <ellipse cx="202" cy="296" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(103,202,296)"/>
+                            <ellipse cx="181" cy="318" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(154,181,318)"/>
+                            <ellipse cx="152" cy="315" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(206,152,315)"/>
+                            <ellipse cx="138" cy="292" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(257,138,292)"/>
+                            <ellipse cx="148" cy="266" rx="10" ry="18" fill="#f5e060" fill-opacity="0.85" transform="rotate(308,148,266)"/>
+                            <circle cx="280" cy="340" r="8" fill="#c94040" fill-opacity="0.85"/>
+                            <circle cx="296" cy="328" r="6" fill="#c94040" fill-opacity="0.7"/>
+                            <circle cx="268" cy="326" r="5" fill="#c94040" fill-opacity="0.7"/>
+                            <line x1="280" y1="310" x2="280" y2="332" stroke="#3d6b2c" stroke-width="2"/>
+                            <path d="M80,360 Q70,310 90,280" stroke="#5a9447" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M95,360 Q100,305 85,270" stroke="#7abf5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M112,360 Q105,315 120,285" stroke="#3d6b2c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <ellipse cx="210" cy="365" rx="180" ry="18" fill="#c8a870" fill-opacity="0.4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="seasonal-now" id="seasonal-now">
+        <div class="container">
+            <h2 class="section-title" id="seasonalTitle">🗓 Сейчас в саду</h2>
+            <div class="tasks-grid" id="seasonalTasksGrid"></div>
+        </div>
+    </section>
+    <section id="plant-of-day">
+        <div class="container">
+            <h2 class="section-title">🌼 Растение дня</h2>
+            <div id="plantOfDayWrap"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-encyclopedia" class="page">
+    <section class="enc-section">
+        <div class="container">
+            <h2 class="section-title">📚 Энциклопедия растений</h2>
+            <div class="filters-bar">
+                <select class="filter-select" id="filterType" onchange="applyFilters()">
+                    <option value="">Тип растения</option>
+                    <option value="vegetable">Овощи</option>
+                    <option value="fruit">Фрукты</option>
+                    <option value="berry">Ягоды</option>
+                    <option value="flower">Цветы</option>
+                    <option value="tree">Деревья</option>
+                    <option value="herb">Травы</option>
+                    <option value="shrub">Кустарники</option>
+                </select>
+                <select class="filter-select" id="filterDifficulty" onchange="applyFilters()">
+                    <option value="">Сложность ухода</option>
+                    <option>Начинающий</option>
+                    <option>Средний</option>
+                    <option>Опытный</option>
+                </select>
+                <select class="filter-select" id="filterLight" onchange="applyFilters()">
+                    <option value="">Освещение</option>
+                    <option>Полное солнце</option>
+                    <option>Полутень</option>
+                    <option>Тень</option>
+                </select>
+                <select class="filter-select" id="filterClimate" onchange="applyFilters()">
+                    <option value="">Климатическая зона</option>
+                    <option>Средняя полоса</option>
+                    <option>Северо-Запад</option>
+                    <option>Южные регионы</option>
+                    <option>Урал и Сибирь</option>
+                    <option>Дальний Восток</option>
+                </select>
+            </div>
+            <div class="plants-grid" id="plantsGrid"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-calendar" class="page">
+    <section class="calendar-section">
+        <div class="container">
+            <h2 class="section-title">📅 Сезонный календарь</h2>
+            <div class="calendar-controls">
+                <select id="climateZoneSelect" onchange="updateCalendarClimate()">
+                    <option value="">Выберите климатическую зону</option>
+                    <option value="middle">Средняя полоса</option>
+                    <option value="northwest">Северо-Запад</option>
+                    <option value="south">Южные регионы</option>
+                    <option value="ural">Урал и Сибирь</option>
+                    <option value="far_east">Дальний Восток</option>
+                </select>
+                <button class="btn-outline" onclick="printCalendar()" style="font-size:0.8rem;">🖨️ Печать / PDF</button>
+            </div>
+            <div class="calendar-task-filter" id="calendarTaskFilter">
+                <span class="task-filter-pill active" data-type="all" onclick="filterCalendarTasks('all')">Все</span>
+                <span class="task-filter-pill" data-type="seed" onclick="filterCalendarTasks('seed')">🌱 Посев</span>
+                <span class="task-filter-pill" data-type="care" onclick="filterCalendarTasks('care')">💧 Уход</span>
+                <span class="task-filter-pill" data-type="harvest" onclick="filterCalendarTasks('harvest')">✂️ Сбор</span>
+                <span class="task-filter-pill" data-type="prep" onclick="filterCalendarTasks('prep')">🛠 Подготовка</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="cal-detail" id="calDetail">
+                <h3 id="calDetailTitle"></h3>
+                <div class="cal-tasks-list" id="calTasksList"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="page-diary" class="page">
+    <section class="diary-section">
+        <div class="container">
+            <h2 class="section-title">📖 Дневник садовода</h2>
+            <div class="diary-date-picker">
+                <input type="date" id="diaryDate" />
+                <button class="btn-primary" onclick="loadDiaryDate()">📅 Загрузить</button>
+                <button class="btn-outline" onclick="openAddDiaryTaskModal()">➕ Добавить задачу</button>
+            </div>
+            <div id="diaryContent"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-pests" class="page">
+    <section class="pests-section">
+        <div class="container">
+            <h2 class="section-title">🐛 Борьба с вредителями и болезнями</h2>
+            <div class="filters-bar">
+                <div class="combobox-container" id="pestCombobox">
+                    <input type="text" class="combobox-input filter-select" placeholder="Поиск растения…" autocomplete="off" />
+                    <input type="hidden" id="pestPlantSelect" value="" />
+                    <div class="combobox-dropdown"></div>
+                </div>
+            </div>
+            <div id="pestsContainer"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-garden" class="page">
+    <section class="garden-section">
+        <div class="container">
+            <h2 class="section-title">🌿 Мой сад</h2>
+            <p style="color:var(--clr-text-muted); margin-bottom:24px;">Ваш виртуальный сад. Добавляйте растения из энциклопедии и отслеживайте их состояние.</p>
+            <div class="garden-categories" id="gardenCategories"></div>
+            <div id="gardenPlantsContainer" class="plants-grid"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-testimonials" class="page">
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">💬 Отзывы садоводов</h2>
+            <div style="margin-bottom:30px;"><button class="btn-primary" id="writeReviewBtn" onclick="handleWriteReview()">✍️ Написать отзыв</button></div>
+            <div class="review-form-container" id="reviewFormContainer" style="display:none;">
+                <h3>Оставить отзыв</h3>
+                <div class="form-group"><label>Ваша оценка</label><div class="rating-input" id="ratingInput"><input type="radio" id="star5" name="rating" value="5" /><label for="star5">★</label><input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label><input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label><input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label><input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label></div></div>
+                <textarea class="review-textarea" id="reviewText" placeholder="Поделитесь вашим опытом..."></textarea>
+                <button class="btn-primary" style="margin-top:16px;" onclick="submitReview()">📨 Отправить отзыв</button>
+                <p id="reviewError" class="error-msg"></p>
+            </div>
+            <div class="testimonials-grid" id="testimonialsGrid"></div>
+        </div>
+    </section>
+</div>
+
+<div id="page-contacts" class="page">
+    <section class="contacts-section">
+        <div class="container">
+            <h2 class="section-title">📬 Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Адрес</div><div class="contact-value">г. Москва, ул. Садовая, д. 12, офис 304</div></div></div>
+                    <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-label">Телефон</div><div class="contact-value"><a href="tel:+79541234567">+7 (954) 123-45-67</a></div></div></div>
+                    <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:info.zeleniy-spravochnik@mail.ru">info.zeleniy-spravochnik@mail.ru</a></div></div></div>
+                </div>
+                <div class="contact-card">
+                    <h3 style="margin-bottom:20px;">Напишите нам</h3>
+                    <div class="contact-form">
+                        <input type="text" id="contactName" placeholder="Ваше имя" />
+                        <input type="email" id="contactEmail" placeholder="Email для ответа" />
+                        <textarea id="contactMessage" placeholder="Ваш вопрос…"></textarea>
+                        <p id="contactError" class="error-msg"></p>
+                        <p id="contactSuccess" style="color:var(--clr-good);font-size:0.9rem;display:none;margin-bottom:10px;">✅ Сообщение отправлено! Мы ответим в течение 24 часов.</p>
+                        <button class="btn-primary" onclick="submitForm(event)">📨 Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container compact-footer">
+        <div class="footer-logo">🌿 Зелёный справочник</div>
+        <div class="footer-links-inline">
+            <a href="#" class="footer-link" onclick="navigateTo('testimonials'); return false;">Отзывы</a>
+            <span class="footer-separator">|</span>
+            <a href="#" class="footer-link" onclick="navigateTo('contacts'); return false;">Контакты</a>
+            <span class="footer-separator">|</span>
+            <a href="#" class="footer-link" onclick="openModal('privacyModal'); return false;">Политика конфиденциальности</a>
+            <span class="footer-separator">|</span>
+            <a href="#" class="footer-link" onclick="openModal('consentModal'); return false;">Согласие на обработку ПД</a>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Зелёный справочник. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<div class="modal-overlay" id="privacyModal" onclick="closeModalOnOverlay(event,'privacyModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('privacyModal')">✕</button><h2>🔒 Политика конфиденциальности</h2><p>Настоящая Политика конфиденциальности описывает, как Зелёный справочник собирает, использует и защищает персональные данные пользователей сайта zeleniy-spravochnik.ru.</p><p><strong>1. Сбор данных</strong><br>Мы собираем данные, которые вы предоставляете добровольно: имя, адрес электронной почты при регистрации или заполнении форм обратной связи. Также автоматически собираются данные о посещении сайта (технические данные: IP-адрес, тип браузера, страницы посещений).</p><p><strong>2. Использование данных</strong><br>Ответы на ваши запросы и обращения<br>Персонализация контента и рекомендаций<br>Улучшение работы сайта и его функциональности<br>Отправка информационных материалов (при наличии согласия)</p><p><strong>3. Хранение и защита данных</strong><br>Все данные хранятся на защищённых серверах. Мы применяем технические и организационные меры для защиты персональных данных от несанкционированного доступа, изменения, раскрытия или уничтожения.</p><p><strong>4. Передача данных третьим лицам</strong><br>Мы не передаём ваши персональные данные третьим лицам без вашего согласия, за исключением случаев, предусмотренных действующим законодательством Российской Федерации.</p><p><strong>5. Ваши права</strong><br>Вы вправе запросить доступ к своим данным, их исправление или удаление, а также отозвать согласие на обработку. Запросы направляйте на email: privacy@zeleniy-spravochnik.ru.</p><p><strong>6. Контакты</strong><br>По вопросам конфиденциальности обращайтесь: г. Москва, ул. Садовая, д. 12. Телефон: +7 (954) 123-45-67.</p><p>Последнее обновление: 1 января 2026 года.</p></div>
+</div>
+<div class="modal-overlay" id="consentModal" onclick="closeModalOnOverlay(event,'consentModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('consentModal')">✕</button><h2>📋 Согласие на обработку персональных данных</h2><p>В соответствии с требованиями Федерального закона от 27.07.2006 г. № 152-ФЗ «О персональных данных» настоящим даю согласие на обработку моих персональных данных.</p><p><strong>Оператор данных</strong><br>ООО «Зелёный справочник», г. Москва, ул. Садовая, д. 12, офис 304. Email: info.zeleniy-spravochnik@mail.ru. Тел.: +7 (954) 123-45-67.</p><p><strong>Перечень персональных данных</strong><br>Фамилия, имя, отчество<br>Адрес электронной почты<br>Номер телефона (при предоставлении)<br>Данные о регионе и климатической зоне (при указании в дневнике садовода)</p><p><strong>Цели обработки</strong><br>Регистрация и ведение личного кабинета<br>Предоставление доступа к персонализированным функций<br>Обратная связь и ответы на запросы<br>Улучшение качества услуг</p><p><strong>Срок действия согласия</strong><br>Согласие действует до его отзыва. Отзыв согласия осуществляется путём направления письменного заявления по адресу оператора или электронного письма на privacy@zeleniy-spravochnik.ru.</p><p><strong>Права субъекта данных</strong><br>Вы вправе получить информацию об обработке ваших данных, потребовать их уточнения, блокирования или уничтожения в случаях, предусмотренных законодательством.</p></div>
+</div>
+<div class="modal-overlay" id="cookieModal" onclick="closeModalOnOverlay(event,'cookieModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('cookieModal')">✕</button><h2>🍪 Политика использования файлов Cookie</h2><p>Мы используем cookie для улучшения работы сайта, анализа трафика и персонализации контента. Продолжая использовать сайт, вы соглашаетесь с нашей политикой использования cookie. Вы можете изменить настройки своего браузера, чтобы заблокировать cookie, но это может повлиять на функциональность сайта.</p></div>
+</div>
+<div class="modal-overlay" id="loginModal" onclick="closeModalOnOverlay(event,'loginModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('loginModal')">✕</button><h2>🔑 Вход</h2><div class="form-group"><label>Email или логин</label><input type="text" class="form-input" id="loginEmail" /></div><div class="form-group"><label>Пароль</label><input type="password" class="form-input" id="loginPassword" /></div><p class="error-msg" id="loginError"></p><button class="btn-primary" style="width:100%;" onclick="login()">Войти</button><p style="margin-top:16px;">Нет аккаунта? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal'); return false;">Зарегистрироваться</a></p></div>
+</div>
+<div class="modal-overlay" id="registerModal" onclick="closeModalOnOverlay(event,'registerModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('registerModal')">✕</button><h2>📝 Регистрация</h2><div class="form-group"><label>Логин</label><input type="text" class="form-input" id="regUsername" /></div><div class="form-group"><label>Email</label><input type="email" class="form-input" id="regEmail" /></div><div class="form-group"><label>Пароль</label><input type="password" class="form-input" id="regPassword" /></div><div class="form-group"><label>Подтвердите пароль</label><input type="password" class="form-input" id="regPasswordConfirm" /></div><p class="error-msg" id="registerError"></p><button class="btn-primary" style="width:100%;" onclick="register()">Зарегистрироваться</button><p style="margin-top:16px;">Уже есть аккаунт? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal'); return false;">Войти</a></p></div>
+</div>
+<div class="modal-overlay" id="plantModal" onclick="closeModalOnOverlay(event,'plantModal')">
+    <div class="modal" id="plantModalContent"><button class="modal-close" onclick="closeModal('plantModal')">✕</button><div id="plantModalBody"></div></div>
+</div>
+<div class="modal-overlay" id="confirmModal" onclick="closeModalOnOverlay(event,'confirmModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('confirmModal')">✕</button><h2 id="confirmTitle">Подтверждение</h2><p id="confirmMessage"></p><div style="display:flex; gap:12px; justify-content: flex-end;"><button class="btn-outline" onclick="closeModal('confirmModal')">Отмена</button><button class="btn-primary" id="confirmOkBtn">Да</button></div></div>
+</div>
+<div class="modal-overlay" id="gardenNoteModal" onclick="closeModalOnOverlay(event,'gardenNoteModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('gardenNoteModal')">✕</button><h2 id="gardenNoteTitle">Заметка к растению</h2><div class="form-group"><label>Сорт, дата посадки, особенности</label><textarea class="form-input" id="gardenNoteText" rows="3" style="resize:vertical;"></textarea></div><input type="hidden" id="gardenNotePlantId" /><button class="btn-primary" onclick="saveGardenNote()">💾 Сохранить</button></div>
+</div>
+<div class="modal-overlay" id="diaryTaskModal" onclick="closeModalOnOverlay(event,'diaryTaskModal')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('diaryTaskModal')">✕</button><h2>➕ Новая задача</h2><div class="form-group"><label>Описание задачи</label><input type="text" class="form-input" id="diaryTaskText" placeholder="Например, полить огурцы" /></div><div class="form-group"><label>Тип задачи</label><select class="filter-select form-input" id="diaryTaskType" style="width:100%;"><option value="seed">🌱 Посев</option><option value="care">💧 Уход</option><option value="harvest">✂️ Сбор</option><option value="prep">🛠 Подготовка</option></select></div><input type="hidden" id="diaryTaskDate" /><p class="error-msg" id="diaryTaskError"></p><div style="display:flex; gap:12px; justify-content: flex-end; margin-top: 16px;"><button class="btn-outline" onclick="closeModal('diaryTaskModal')">Отмена</button><button class="btn-primary" id="diaryTaskSaveBtn" onclick="saveDiaryTaskFromModal()">💾 Добавить</button></div></div>
+</div>
+<div class="modal-overlay" id="diaryNoteModal" onclick="closeModalOnOverlay(event,'diaryNoteModal')">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('diaryNoteModal')">✕</button>
+        <h2>📝 Личная заметка</h2>
+        <div class="form-group">
+            <label>Ваша заметка на выбранную дату</label>
+            <textarea class="form-input" id="diaryNoteText" rows="5" style="resize:vertical; margin-top:6px;" placeholder="Погода, наблюдения, планы…"></textarea>
+        </div>
+        <input type="hidden" id="diaryNoteDate" />
+        <div style="display:flex; gap:12px; justify-content: flex-end; margin-top: 16px;">
+            <button class="btn-outline" onclick="closeModal('diaryNoteModal')">Отмена</button>
+            <button class="btn-primary" onclick="saveDiaryNote()">💾 Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- Утилиты ----------
+    function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    // ---------- Данные растений ----------
+    const plants = [
+        { id:'tomato', emoji:'🍅', name:'Томат', latin:'Solanum lycopersicum', type:'vegetable', difficulty:'medium', light:'Полное солнце', zone:'5-8', watering:'💧💧', desc:'Теплолюбивая однолетняя культура. Даёт богатый урожай при правильном уходе.', tags:['Рассадный метод','Теплолюбивый','Плодовый'], sowMonths:[3,4], bloomMonths:[6,7], harvestMonths:[7,8,9] },
+        { id:'cucumber', emoji:'🥒', name:'Огурец', latin:'Cucumis sativus', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧💧💧', desc:'Скороспелая культура, отзывчивая на полив и подкормки.', tags:['Тепличный','Полив','Вьющийся'], sowMonths:[4,5], bloomMonths:[6,7], harvestMonths:[7,8] },
+        { id:'apple', emoji:'🍎', name:'Яблоня', latin:'Malus domestica', type:'fruit', difficulty:'medium', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Одно из самых популярных плодовых деревьев России. Долговечное и неприхотливое.', tags:['Многолетник','Плодовое дерево','Зимостойкое'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[8,9,10] },
+        { id:'pear', emoji:'🍐', name:'Груша', latin:'Pyrus communis', type:'fruit', difficulty:'medium', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Морозостойкие сорта Лада, Чижовская, Кафедральная. Сладкие и сочные плоды.', tags:['Плодовое дерево','Зимостойкое'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[8,9] },
+        { id:'cherry', emoji:'🍒', name:'Вишня', latin:'Prunus cerasus', type:'fruit', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧💧', desc:'Традиционная русская вишня: Владимирская, Шубинка, Молодежная. Неприхотлива и урожайна.', tags:['Косточковые','Морозостойкая'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[7,8] },
+        { id:'plum', emoji:'🟣', name:'Слива', latin:'Prunus domestica', type:'fruit', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧💧', desc:'Скороспелка красная, Утро, Евразия 21 — надёжные сорта для средней полосы.', tags:['Косточковые','Самоплодные'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[8,9] },
+        { id:'rowan', emoji:'🍂', name:'Рябина обыкновенная', latin:'Sorbus aucuparia', type:'tree', difficulty:'easy', light:'Полное солнце', zone:'2-6', watering:'💧', desc:'Декоративное и плодовое дерево. Ягоды богаты витаминами, привлекают птиц.', tags:['Дерево','Декоративное','Морозостойкое'], sowMonths:[], bloomMonths:[5,6], harvestMonths:[9,10] },
+        { id:'currant', emoji:'🫐', name:'Смородина', latin:'Ribes', type:'shrub', difficulty:'easy', light:'Полутень', zone:'3-7', watering:'💧💧', desc:'Неприхотливый кустарник с богатым урожаем витаминных ягод.', tags:['Кустарник','Зимостойкий','Ягодный'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[7,8] },
+        { id:'gooseberry', emoji:'🟢', name:'Крыжовник', latin:'Ribes uva-crispa', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧💧', desc:'Колючий, но очень урожайный. Сорта Колобок, Уральский изумруд устойчивы к мучнистой росе.', tags:['Кустарник','Ягодный','Сладкий'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[7,8] },
+        { id:'raspberry', emoji:'🍇', name:'Малина', latin:'Rubus idaeus', type:'berry', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧💧', desc:'Летняя и ремонтантная. Сорта Геракл, Абрикосовая. Ягода, любимая всеми.', tags:['Ягода','Кустарник','Ароматная'], sowMonths:[4,5], bloomMonths:[6,7], harvestMonths:[7,8,9] },
+        { id:'honeysuckle', emoji:'💙', name:'Жимолость съедобная', latin:'Lonicera caerulea', type:'shrub', difficulty:'easy', light:'Полутень', zone:'2-6', watering:'💧💧', desc:'Самая ранняя ягода в саду — созревает даже раньше клубники. Очень морозостойка.', tags:['Кустарник','Ранняя','Витаминная'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[5,6] },
+        { id:'serviceberry', emoji:'🫐', name:'Ирга', latin:'Amelanchier', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'2-6', watering:'💧', desc:'Растёт где угодно, не боится морозов и засухи. Сладкие ягоды нравятся детям.', tags:['Кустарник','Неприхотливый','Медонос'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[7,8] },
+        { id:'viburnum', emoji:'❤️', name:'Калина', latin:'Viburnum opulus', type:'shrub', difficulty:'easy', light:'Полутень', zone:'2-6', watering:'💧💧', desc:'Красива и полезна. Ягоды собирают после заморозков, используют в компотах и настойках.', tags:['Кустарник','Лекарственный','Декоративный'], sowMonths:[], bloomMonths:[5,6], harvestMonths:[9,10] },
+        { id:'lilac', emoji:'💜', name:'Сирень', latin:'Syringa vulgaris', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Символ русской весны. Махровые и простые сорта с пьянящим ароматом.', tags:['Кустарник','Декоративный','Ароматный'], sowMonths:[], bloomMonths:[5,6], harvestMonths:[] },
+        { id:'mockorange', emoji:'🌸', name:'Чубушник', latin:'Philadelphus coronarius', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Часто называют жасмином. В июне покрывается белыми душистыми цветами.', tags:['Кустарник','Декоративный','Ароматный'], sowMonths:[], bloomMonths:[6,7], harvestMonths:[] },
+        { id:'hydrangea', emoji:'🌼', name:'Гортензия метельчатая', latin:'Hydrangea paniculata', type:'shrub', difficulty:'medium', light:'Полутень', zone:'4-8', watering:'💧💧💧', desc:'Самый модный кустарник. Сорта Ванилла Фрайз, Лаймлайт меняют окраску соцветий.', tags:['Кустарник','Декоративный','Долгоцветущий'], sowMonths:[], bloomMonths:[7,8,9], harvestMonths:[] },
+        { id:'spirea', emoji:'🌿', name:'Спирея', latin:'Spiraea', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Серая спирея — белое облако, японская — розовая пена. Неприхотлива и обильно цветёт.', tags:['Кустарник','Декоративный','Почвопокровный'], sowMonths:[], bloomMonths:[5,6,7], harvestMonths:[] },
+        { id:'barberry', emoji:'🍁', name:'Барбарис Тунберга', latin:'Berberis thunbergii', type:'shrub', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧', desc:'Ценится за яркую листву — красную или жёлтую. Компактный, подходит для живой изгороди.', tags:['Кустарник','Декоративный','Колючий'], sowMonths:[], bloomMonths:[5,6], harvestMonths:[] },
+        { id:'dogwood', emoji:'🔴', name:'Дерен белый', latin:'Cornus alba', type:'shrub', difficulty:'easy', light:'Полутень', zone:'2-6', watering:'💧', desc:'Зимой радует яркими кораллово-красными ветками. Идеален для зимнего сада.', tags:['Кустарник','Декоративный','Зимостойкий'], sowMonths:[], bloomMonths:[5,6], harvestMonths:[] },
+        { id:'peony', emoji:'🌸', name:'Пион', latin:'Paeonia', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧', desc:'Главное украшение июня. Огромные ароматные цветы, живут на одном месте десятилетиями.', tags:['Многолетник','Душистый','Срезочный'], sowMonths:[], bloomMonths:[6,7], harvestMonths:[] },
+        { id:'phlox', emoji:'🌺', name:'Флокс метельчатый', latin:'Phlox paniculata', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'3-7', watering:'💧💧', desc:'Запах детства. Цветёт с июля до сентября, разнообразие окрасок.', tags:['Многолетник','Ароматный','Высокорослый'], sowMonths:[], bloomMonths:[7,8,9], harvestMonths:[] },
+        { id:'hosta', emoji:'🍃', name:'Хоста', latin:'Hosta', type:'flower', difficulty:'easy', light:'Тень', zone:'3-8', watering:'💧💧', desc:'Королева тени. Ценится за красивые листья — от салатовых до сизых.', tags:['Многолетник','Теневыносливый','Лиственный'], sowMonths:[], bloomMonths:[7,8], harvestMonths:[] },
+        { id:'daylily', emoji:'🌼', name:'Лилейник', latin:'Hemerocallis', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Цветок «умного лентяя». Растёт на любых почвах, цветёт всё лето.', tags:['Многолетник','Засухоустойчивый','Яркий'], sowMonths:[], bloomMonths:[6,7,8], harvestMonths:[] },
+        { id:'rudbeckia', emoji:'🌻', name:'Рудбекия', latin:'Rudbeckia', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Ярко-жёлтые «ромашки» для солнечных мест. Цветут с июля до заморозков.', tags:['Многолетник','Солнцелюбивый','Долгоцветущий'], sowMonths:[4,5], bloomMonths:[7,8,9], harvestMonths:[] },
+        { id:'echinacea', emoji:'💗', name:'Эхинацея', latin:'Echinacea purpurea', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Розовые ромашки с выпуклой серединой. Лекарственное и декоративное растение.', tags:['Многолетник','Лекарственный','Медонос'], sowMonths:[4,5], bloomMonths:[7,8,9], harvestMonths:[] },
+        { id:'iris', emoji:'💜', name:'Ирис', latin:'Iris', type:'flower', difficulty:'medium', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Бородатые и сибирские ирисы. Элегантные цветы всех оттенков радуги.', tags:['Многолетник','Корневищный','Элегантный'], sowMonths:[], bloomMonths:[5,6,7], harvestMonths:[] },
+        { id:'astilbe', emoji:'🌷', name:'Астильба', latin:'Astilbe', type:'flower', difficulty:'easy', light:'Тень', zone:'3-8', watering:'💧💧💧', desc:'Пушистые метёлки для влажных тенистых мест. Цветёт в середине лета.', tags:['Многолетник','Тенелюбивый','Влаголюбивый'], sowMonths:[], bloomMonths:[7,8], harvestMonths:[] },
+        { id:'petunia', emoji:'🌸', name:'Петуния', latin:'Petunia', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧💧', desc:'Самая продаваемая однолетняя культура в России. Ампельные и кустовые сорта.', tags:['Однолетник','Ампельный','Долгоцветущий'], sowMonths:[2,3,4], bloomMonths:[6,7,8,9,10], harvestMonths:[] },
+        { id:'marigold', emoji:'🧡', name:'Бархатцы', latin:'Tagetes', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧', desc:'Отпугивают вредителей, цветут до морозов. Неприхотливы, подходят для бордюров.', tags:['Однолетник','Защитный','Яркий'], sowMonths:[3,4,5], bloomMonths:[6,7,8,9,10], harvestMonths:[] },
+        { id:'zinnia', emoji:'💐', name:'Цинния', latin:'Zinnia', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧', desc:'«Майоры» из бабушкиного сада. Стоят в вазе до двух недель, разнообразие красок.', tags:['Однолетник','Срезочный','Высокорослый'], sowMonths:[4,5], bloomMonths:[7,8,9,10], harvestMonths:[] },
+        { id:'nasturtium', emoji:'🌺', name:'Настурция', latin:'Tropaeolum', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧', desc:'Съедобные цветы и листья с перечным вкусом. Украшает сад и отпугивает тлю.', tags:['Однолетник','Съедобный','Почвопокровный'], sowMonths:[4,5], bloomMonths:[6,7,8,9], harvestMonths:[] },
+        { id:'alyssum', emoji:'☁️', name:'Алиссум', latin:'Lobularia maritima', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'5-8', watering:'💧', desc:'Медовое облачко с нежным ароматом. Быстро разрастается, цветёт всё лето.', tags:['Однолетник','Почвопокровный','Ароматный'], sowMonths:[3,4], bloomMonths:[6,7,8,9], harvestMonths:[] },
+        { id:'dill', emoji:'🌿', name:'Укроп', latin:'Anethum graveolens', type:'herb', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Самая популярная пряная трава России. Самосевом размножается по всему огороду.', tags:['Пряность','Однолетник','Неприхотливый'], sowMonths:[4,5,6,7,8], bloomMonths:[7,8], harvestMonths:[6,7,8,9] },
+        { id:'parsley', emoji:'🌱', name:'Петрушка', latin:'Petroselinum crispum', type:'herb', difficulty:'easy', light:'Полутень', zone:'4-8', watering:'💧', desc:'Листовая и корневая. Зимостойка, часто уходит под снег зелёной.', tags:['Пряность','Двулетник','Витаминная'], sowMonths:[4,5,7,8], bloomMonths:[], harvestMonths:[6,7,8,9] },
+        { id:'onion', emoji:'🧅', name:'Лук', latin:'Allium cepa', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Репчатый и зелёный лук — основа любого огорода. Выращивают из севка или семян.', tags:['Овощ','Двулетник','Неприхотливый'], sowMonths:[4,5], bloomMonths:[], harvestMonths:[7,8] },
+        { id:'beetroot', emoji:'🟣', name:'Свекла', latin:'Beta vulgaris', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧💧', desc:'Холодостойкий корнеплод. Борщ, винегрет, и просто так — незаменима на кухне.', tags:['Корнеплод','Холодостойкий','Витаминный'], sowMonths:[4,5,6], bloomMonths:[], harvestMonths:[8,9,10] },
+        { id:'radish', emoji:'🔴', name:'Редис', latin:'Raphanus sativus', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧💧', desc:'Самый скороспелый овощ. От посева до урожая — 18–25 дней. Любит прохладу.', tags:['Корнеплод','Скороспелый','Витаминный'], sowMonths:[4,5,7,8], bloomMonths:[], harvestMonths:[5,6,7,8] },
+        { id:'squash', emoji:'🥒', name:'Кабачок', latin:'Cucurbita pepo', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧💧', desc:'Одно растение способно прокормить всю семью. Неприхотлив, плодоносит до заморозков.', tags:['Овощ','Кустовой','Урожайный'], sowMonths:[4,5,6], bloomMonths:[6,7], harvestMonths:[7,8,9] },
+        { id:'carrot', emoji:'🥕', name:'Морковь', latin:'Daucus carota', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧', desc:'Неприхотливый корнеплод. Любит лёгкую, хорошо дренированную почву.', tags:['Корнеплод','Ранний','Витаминный'], sowMonths:[4,5], bloomMonths:[], harvestMonths:[8,9] },
+        { id:'potato', emoji:'🥔', name:'Картофель', latin:'Solanum tuberosum', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧💧', desc:'Второй хлеб. Неприхотливая культура, основа любого огорода.', tags:['Клубнеплод','Сытный','Неприхотливый'], sowMonths:[4,5], bloomMonths:[6,7], harvestMonths:[8,9] },
+        { id:'strawberry', emoji:'🍓', name:'Клубника', latin:'Fragaria ananassa', type:'berry', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧💧', desc:'Любимая ягода садоводов. Первый урожай на второй год после посадки.', tags:['Ягода','Почвопокровная','Раннеспелая'], sowMonths:[3,4,8], bloomMonths:[5,6], harvestMonths:[6,7] },
+        { id:'rose', emoji:'🌹', name:'Роза', latin:'Rosa', type:'flower', difficulty:'hard', light:'Полное солнце', zone:'5-8', watering:'💧💧', desc:'Королева сада. Требует регулярного ухода, обрезки и защиты от болезней.', tags:['Многолетник','Декоративный','Ароматный'], sowMonths:[], bloomMonths:[6,7,8,9], harvestMonths:[] },
+        { id:'basil', emoji:'🌿', name:'Базилик', latin:'Ocimum basilicum', type:'herb', difficulty:'easy', light:'Полное солнце', zone:'6-8', watering:'💧💧', desc:'Ароматная однолетняя трава. Незаменима на кухне и в качестве отпугивателя вредителей.', tags:['Пряная трава','Ароматный','Однолетник'], sowMonths:[4,5], bloomMonths:[7,8], harvestMonths:[6,7,8,9] },
+        { id:'sunflower', emoji:'🌻', name:'Подсолнух', latin:'Helianthus annuus', type:'flower', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧', desc:'Высокорослый однолетник с ярко-жёлтыми соцветиями. Привлекает опылителей.', tags:['Однолетник','Высокорослый','Медонос'], sowMonths:[4,5], bloomMonths:[7,8,9], harvestMonths:[9,10] },
+        { id:'lavender', emoji:'💜', name:'Лаванда', latin:'Lavandula angustifolia', type:'flower', difficulty:'medium', light:'Полное солнце', zone:'5-8', watering:'💧', desc:'Ароматный многолетник. Отпугивает насекомых и привлекает пчёл.', tags:['Многолетник','Ароматный','Засухоустойчивый'], sowMonths:[3,4], bloomMonths:[6,7,8], harvestMonths:[7,8] },
+        { id:'birch', emoji:'🌳', name:'Берёза', latin:'Betula pendula', type:'tree', difficulty:'easy', light:'Полное солнце', zone:'2-6', watering:'💧', desc:'Символ России. Декоративное листопадное дерево с белой корой.', tags:['Дерево','Декоративное','Быстрорастущее'], sowMonths:[], bloomMonths:[4,5], harvestMonths:[] },
+        { id:'cabbage', emoji:'🥬', name:'Капуста белокочанная', latin:'Brassica oleracea', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'3-8', watering:'💧💧', desc:'Одна из главных огородных культур. Выращивается через рассаду, требует регулярного полива.', tags:['Овощ','Двулетник','Витаминная'], sowMonths:[4,5], bloomMonths:[], harvestMonths:[8,9,10] },
+        { id:'pumpkin', emoji:'🎃', name:'Тыква', latin:'Cucurbita maxima', type:'vegetable', difficulty:'easy', light:'Полное солнце', zone:'4-8', watering:'💧💧', desc:'Крупноплодная культура для открытого грунта. Идеальна для хранения и переработки.', tags:['Овощ','Тыквенный','Сладкий'], sowMonths:[5,6], bloomMonths:[7,8], harvestMonths:[9,10] },
+        { id:'blueberry', emoji:'🫐', name:'Черника обыкновенная', latin:'Vaccinium myrtillus', type:'berry', difficulty:'medium', light:'Полутень', zone:'3-6', watering:'💧💧', desc:'Лесная ягода, предпочитающая кислые почвы. Богата антиоксидантами, популярна в кулинарии.', tags:['Ягода','Кустарничек','Лесная'], sowMonths:[4,5,9], bloomMonths:[5,6], harvestMonths:[7,8] },
+        { id:'mint', emoji:'🌿', name:'Мята перечная', latin:'Mentha piperita', type:'herb', difficulty:'easy', light:'Полутень', zone:'3-8', watering:'💧💧💧', desc:'Ароматная многолетняя пряная трава. Отлично подходит для чая и коктейлей. Сильно разрастается.', tags:['Пряная трава','Ароматный','Многолетник'], sowMonths:[4,5], bloomMonths:[7,8], harvestMonths:[6,7,8,9] }
+    ];
+
+    const plantPestsDB = {
+        tomato: [{ id:'tomato_blight', type:'disease', name:'Фитофтороз', emoji:'🦠', danger:'high', desc:'Грибковое заболевание, поражает листья и плоды. Проявляется тёмными пятнами.', treatment_organic:'Настой чеснока (100г/10л), опрыскивание раз в 5 дней.', treatment_bio:'Фитоспорин-М (по инструкции).', treatment_chemical:'Ордан, Ревус.' },{ id:'tomato_aphid', type:'pest', name:'Тля', emoji:'🐛', danger:'medium', desc:'Мелкие насекомые на нижней стороне листьев, высасывают сок.', treatment_organic:'Раствор хозяйственного мыла (200г/10л), настой золы.', treatment_bio:'Битоксибациллин.', treatment_chemical:'Актара, Фитоверм.' }],
+        cucumber: [{ id:'cucumber_mildew', type:'disease', name:'Мучнистая роса', emoji:'🦠', danger:'high', desc:'Белый налёт на листьях, приводит к усыханию.', treatment_organic:'Настой коровяка (1:10), содовый раствор (50г соды+50г мыла/10л).', treatment_bio:'Фитоспорин, Бактофит.', treatment_chemical:'Топаз, Скор.' },{ id:'cucumber_mite', type:'pest', name:'Паутинный клещ', emoji:'🕷️', danger:'medium', desc:'Мелкий вредитель, опутывает листья паутиной, вызывает пожелтение.', treatment_organic:'Настой луковой шелухи (200г/10л).', treatment_bio:'Фитоверм, Акарин.', treatment_chemical:'Актеллик, Клещевит.' }],
+        apple: [{ id:'apple_scab', type:'disease', name:'Парша', emoji:'🦠', danger:'high', desc:'Тёмные бархатистые пятна на листьях и плодах.', treatment_organic:'Опрыскивание мочевиной (500г/10л) после листопада.', treatment_bio:'Фитоспорин.', treatment_chemical:'Хорус, Скор.' },{ id:'apple_codling', type:'pest', name:'Яблонная плодожорка', emoji:'🐛', danger:'high', desc:'Гусеница вгрызается в плоды, вызывая червоточину.', treatment_organic:'Ловчие пояса, настой полыни.', treatment_bio:'Лепидоцид.', treatment_chemical:'Каратэ, Фуфанон.' }],
+        rose: [{ id:'rose_blackspot', type:'disease', name:'Чёрная пятнистость', emoji:'🦠', danger:'medium', desc:'Чёрные пятна на листьях, преждевременное опадание.', treatment_organic:'Настой крапивы (1кг/10л).', treatment_bio:'Фитоспорин-М.', treatment_chemical:'Топаз, Чистоцвет.' },{ id:'rose_aphid', type:'pest', name:'Розанная тля', emoji:'🐛', danger:'medium', desc:'Зелёные или розовые насекомые на бутонах.', treatment_organic:'Мыльный раствор с золой.', treatment_bio:'Фитоверм.', treatment_chemical:'Актара, Искра.' }],
+        potato: [{ id:'potato_beetle', type:'pest', name:'Колорадский жук', emoji:'🐞', danger:'high', desc:'Взрослые особи и личинки объедают листву.', treatment_organic:'Ручной сбор, настой чистотела.', treatment_bio:'Битоксибациллин.', treatment_chemical:'Регент, Каратэ.' },{ id:'potato_blight', type:'disease', name:'Фитофтороз', emoji:'🦠', danger:'high', desc:'Как у томата: бурые пятна, гниль клубней.', treatment_organic:'Настой чеснока.', treatment_bio:'Фитоспорин.', treatment_chemical:'Ридомил Голд.' }]
+    };
+    function generateDefaultPests(plant) {
+        const defaults = { vegetable:[{ id:plant.id+'_aphid', type:'pest', name:'Тля', emoji:'🐛', danger:'medium', desc:'Мелкие сосущие насекомые на листьях.', treatment_organic:'Мыльный раствор с золой.', treatment_bio:'Битоксибациллин.', treatment_chemical:'Актара.' }], fruit:[{ id:plant.id+'_scab', type:'disease', name:'Парша', emoji:'🦠', danger:'high', desc:'Грибковое заболевание плодов и листьев.', treatment_organic:'Мочевина после листопада.', treatment_bio:'Фитоспорин.', treatment_chemical:'Хорус.' }], berry:[{ id:plant.id+'_mildew', type:'disease', name:'Мучнистая роса', emoji:'🦠', danger:'medium', desc:'Белый налёт на листьях.', treatment_organic:'Содовый раствор.', treatment_bio:'Фитоспорин.', treatment_chemical:'Топаз.' }], flower:[{ id:plant.id+'_botrytis', type:'disease', name:'Серая гниль', emoji:'🦠', danger:'medium', desc:'Пушистый серый налёт на цветах.', treatment_organic:'Удаление поражённых частей.', treatment_bio:'Фитоспорин.', treatment_chemical:'Свитч.' }], tree:[{ id:plant.id+'_canker', type:'disease', name:'Цитоспороз', emoji:'🦠', danger:'high', desc:'Усыхание ветвей.', treatment_organic:'Вырезка и замазка садовым варом.', treatment_bio:'Алирин.', treatment_chemical:'Бордоская смесь.' }], herb:[{ id:plant.id+'_mildew', type:'disease', name:'Мучнистая роса', emoji:'🦠', danger:'medium', desc:'Белый налёт на листьях.', treatment_organic:'Содовый раствор.', treatment_bio:'Фитоспорин.', treatment_chemical:'Топаз.' }], shrub:[{ id:plant.id+'_rust', type:'disease', name:'Ржавчина', emoji:'🦠', danger:'medium', desc:'Рыжие пятна на листьях.', treatment_organic:'Настой хвоща.', treatment_bio:'Фитоспорин.', treatment_chemical:'Скор.' }] };
+        return defaults[plant.type] || [];
+    }
+    plants.forEach(plant => { if (!plantPestsDB[plant.id]) plantPestsDB[plant.id] = generateDefaultPests(plant); });
+
+    const plantClimate = { tomato:["Средняя полоса","Южные регионы"], cucumber:["Средняя полоса","Южные регионы"], apple:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], pear:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], cherry:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], plum:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], rowan:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], currant:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], gooseberry:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], raspberry:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], honeysuckle:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток"], serviceberry:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток"], viburnum:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток","Южные регионы"], lilac:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], mockorange:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], hydrangea:["Средняя полоса","Южные регионы","Северо-Запад"], spirea:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], barberry:["Средняя полоса","Южные регионы"], dogwood:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток"], peony:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], phlox:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], hosta:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], daylily:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], rudbeckia:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], echinacea:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], iris:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], astilbe:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], petunia:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], marigold:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], zinnia:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], nasturtium:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], alyssum:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], dill:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], parsley:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], onion:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], beetroot:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], radish:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], squash:["Средняя полоса","Южные регионы"], carrot:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], potato:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], strawberry:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], rose:["Средняя полоса","Южные регионы"], basil:["Средняя полоса","Южные регионы"], sunflower:["Средняя полоса","Южные регионы","Северо-Запад","Урал и Сибирь","Дальний Восток"], lavender:["Средняя полоса","Южные регионы"], birch:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток"], cabbage:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"], pumpkin:["Средняя полоса","Южные регионы","Урал и Сибирь","Дальний Восток"], blueberry:["Средняя полоса","Северо-Запад","Урал и Сибирь","Дальний Восток"], mint:["Средняя полоса","Северо-Запад","Южные регионы","Урал и Сибирь","Дальний Восток"] };
+
+    const calendarData = { 1:{name:'Январь',emoji:'❄️',tasks:[{type:'prep',text:'Проверьте запасы семян, оцените, что нужно докупить к сезону'},{type:'care',text:'Встряхивайте ветви деревьев после снегопадов'},{type:'prep',text:'Закажите удобрения и средства защиты'},{type:'care',text:'Осмотрите луковицы в хранилище'}]}, 2:{name:'Февраль',emoji:'🌨️',tasks:[{type:'seed',text:'Посев перца и баклажанов на рассаду'},{type:'seed',text:'Посев сельдерея'},{type:'prep',text:'Подготовьте ящики и грунт'},{type:'care',text:'Профилактическая обработка сада'}]}, 3:{name:'Март',emoji:'🌱',tasks:[{type:'seed',text:'Посев томатов, петуний'},{type:'seed',text:'Посев капусты'},{type:'care',text:'Подкормка комнатных растений'},{type:'prep',text:'Ревизия инструментов'}]}, 4:{name:'Апрель',emoji:'🌼',tasks:[{type:'seed',text:'Посев огурцов, кабачков'},{type:'care',text:'Обрезка плодовых деревьев'},{type:'care',text:'Полив смородины'},{type:'prep',text:'Перекопка грядок'}]}, 5:{name:'Май',emoji:'🌸',tasks:[{type:'seed',text:'Высадка рассады томатов'},{type:'seed',text:'Посев моркови, свёклы'},{type:'harvest',text:'Сбор первой зелени'},{type:'care',text:'Рыхление, мульчирование'}]}, 6:{name:'Июнь',emoji:'☀️',tasks:[{type:'seed',text:'Высадка огурцов'},{type:'care',text:'Пасынкование томатов'},{type:'harvest',text:'Сбор клубники'},{type:'care',text:'Обработка от вредителей'}]}, 7:{name:'Июль',emoji:'🌞',tasks:[{type:'harvest',text:'Разгар сборов: огурцы, кабачки'},{type:'harvest',text:'Смородина, малина'},{type:'care',text:'Полив, подкормка калием'},{type:'seed',text:'Посев озимого чеснока'}]}, 8:{name:'Август',emoji:'🍅',tasks:[{type:'harvest',text:'Сбор томатов, перцев'},{type:'harvest',text:'Уборка картофеля'},{type:'seed',text:'Посадка клубники'},{type:'prep',text:'Подготовка почвы для озимых'}]}, 9:{name:'Сентябрь',emoji:'🍂',tasks:[{type:'harvest',text:'Уборка картофеля, моркови'},{type:'harvest',text:'Сбор яблок'},{type:'seed',text:'Посадка озимого чеснока'},{type:'prep',text:'Посев сидератов'}]}, 10:{name:'Октябрь',emoji:'🍁',tasks:[{type:'harvest',text:'Последний сбор'},{type:'prep',text:'Подзимний посев моркови'},{type:'care',text:'Мульчирование многолетников'},{type:'prep',text:'Уборка листьев'}]}, 11:{name:'Ноябрь',emoji:'🌧️',tasks:[{type:'prep',text:'Побелка стволов'},{type:'care',text:'Укрытие роз'},{type:'prep',text:'Обработка инвентаря'},{type:'care',text:'Проверка деревьев'}]}, 12:{name:'Декабрь',emoji:'🎄',tasks:[{type:'prep',text:'Планирование сезона'},{type:'care',text:'Проверка укрытий'},{type:'care',text:'Осмотр клубней'},{type:'prep',text:'Заказ семян'}]} };
+    const climateOffset = { south: { shift: -2, desc: 'Южные регионы — сроки сдвинуты на 2–4 недели раньше' }, northwest: { shift: 2, desc: 'Северо-Запад — сроки сдвинуты на 2–4 недели позже' }, ural: { shift: 2, desc: 'Урал и Сибирь — сроки сдвинуты на 2–4 недели позже' }, far_east: { shift: 2, desc: 'Дальний Восток — сроки сдвинуты на 2–4 недели позже' }, middle: { shift: 0, desc: 'Средняя полоса — стандартные сроки' } };
+    let currentCalendarFilter = 'all';
+    let currentCalendarClimate = localStorage.getItem('calendarClimate') || 'middle';
+    let activeCalendarMonth = null;
+
+    // ----- Тема -----
+    const themeBtn = document.getElementById('themeBtn');
+    
+    function getAutoTheme(){
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    let themeMode = localStorage.getItem('theme');
+    if(themeMode !== 'dark' && themeMode !== 'light') themeMode = 'auto';
+
+    function applyTheme(mode){
+        const effective = mode === 'auto' ? getAutoTheme() : mode;
+        document.documentElement.setAttribute('data-theme', effective);
+        if(themeBtn){ 
+            themeBtn.textContent = effective === 'dark' ? '☀️' : '🌙'; 
+            themeBtn.title = themeMode === 'auto' ? 'Автотема (Системная)' : 'Ручная тема'; 
+        }
+    }
+
+    applyTheme(themeMode);
+    
+    if(themeBtn){
+        themeBtn.addEventListener('click',()=>{
+            const currentEffective = document.documentElement.getAttribute('data-theme');
+            themeMode = currentEffective === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', themeMode);
+            applyTheme(themeMode);
+        });
+    }
+
+    if(window.matchMedia){
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (themeMode === 'auto') applyTheme('auto');
+        });
+    }
+
+    function closeMobileNav() {
+        document.body.classList.remove('nav-open');
+        const btn = document.getElementById('navToggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileNav() {
+        const isOpen = document.body.classList.toggle('nav-open');
+        const btn = document.getElementById('navToggle');
+        if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    window.closeMobileNav = closeMobileNav;
+
+    // ----- Авторизация -----
+    let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    const authArea = document.getElementById('authArea');
+    function updateAuthUI() {
+        if (currentUser) {
+            authArea.innerHTML = `<span class="user-greeting">👤 ${currentUser.username} <button class="logout-btn" onclick="logout()">Выйти</button></span>`;
+        } else {
+            authArea.innerHTML = `<button class="auth-btn" onclick="openModal('loginModal')">Войти</button>`;
+        }
+    }
+    updateAuthUI();
+    function login(){ const email = document.getElementById('loginEmail').value.trim(); const password = document.getElementById('loginPassword').value; const errorEl = document.getElementById('loginError'); errorEl.style.display = 'none'; if(!email || !password){ errorEl.textContent = 'Заполните все поля'; errorEl.style.display = 'block'; return; } const users = JSON.parse(localStorage.getItem('users') || '[]'); const user = users.find(u => (u.email === email || u.username === email) && u.password === password); if(!user){ errorEl.textContent = 'Неверный email/логин или пароль'; errorEl.style.display = 'block'; return; } currentUser = { username: user.username, email: user.email }; localStorage.setItem('currentUser', JSON.stringify(currentUser)); closeModal('loginModal'); updateAuthUI(); document.getElementById('loginEmail').value = ''; document.getElementById('loginPassword').value = ''; }
+    
+    function register(){ 
+        const username = document.getElementById('regUsername').value.trim(); 
+        const email = document.getElementById('regEmail').value.trim(); 
+        const password = document.getElementById('regPassword').value; 
+        const confirm = document.getElementById('regPasswordConfirm').value; 
+        const errorEl = document.getElementById('registerError'); 
+        errorEl.style.display = 'none'; 
+        
+        if(!username || !email || !password || !confirm){ 
+            errorEl.textContent = 'Заполните все поля'; errorEl.style.display = 'block'; return; 
+        } 
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            errorEl.textContent = 'Введите корректный email';
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        if(password !== confirm){ errorEl.textContent = 'Пароли не совпадают'; errorEl.style.display = 'block'; return; } 
+        const users = JSON.parse(localStorage.getItem('users') || '[]'); 
+        if(users.find(u => u.email === email || u.username === username)){ errorEl.textContent = 'Пользователь с таким email или логином уже существует'; errorEl.style.display = 'block'; return; } 
+        
+        users.push({ username, email, password }); 
+        localStorage.setItem('users', JSON.stringify(users)); 
+        currentUser = { username, email }; 
+        localStorage.setItem('currentUser', JSON.stringify(currentUser)); 
+        closeModal('registerModal'); 
+        updateAuthUI(); 
+        document.getElementById('regUsername').value = ''; document.getElementById('regEmail').value = ''; document.getElementById('regPassword').value = ''; document.getElementById('regPasswordConfirm').value = ''; 
+    }
+    
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        updateAuthUI();
+    }
+
+    // ----- Навигация и рендер страниц -----
+    function navigateTo(page){
+        window.location.hash = page;
+        renderPage(page);
+        closeMobileNav();
+    }
+    function renderSeasonalNow(){ const now = new Date(); const monthNum = now.getMonth() + 1; const monthData = calendarData[monthNum]; const titleEl = document.getElementById('seasonalTitle'); const gridEl = document.getElementById('seasonalTasksGrid'); if(!titleEl || !gridEl) return; titleEl.textContent = `🗓 Сейчас в саду — ${monthData.emoji} ${monthData.name}`; gridEl.innerHTML = monthData.tasks.map(t => { const typeLabels = { seed:'🌱 Посев', care:'💧 Уход', harvest:'✂️ Сбор', prep:'🛠 Подготовка' }; return `<article class="task-card ${t.type}"><span class="task-type ${t.type}">${typeLabels[t.type]}</span><h3 style="margin-top:8px;">${t.text}</h3><p>${monthData.name} — отличное время для этой работы.</p></article>`; }).join(''); }
+    function renderPlantOfDay(){ const today = new Date().toISOString().slice(0,10); let hash = 0; for(let i=0; i<today.length; i++) hash = ((hash<<5)-hash) + today.charCodeAt(i); hash = Math.abs(hash); const index = hash % plants.length; const plant = plants[index]; const wrap = document.getElementById('plantOfDayWrap'); if(!wrap) return; wrap.innerHTML = `<div class="plant-of-day-wrap"><span class="pod-badge">🌟 Сегодня</span><div class="pod-img">${plant.emoji}</div><div class="pod-content"><h3>${plant.name}</h3><p class="pod-latin">${plant.latin}</p><p class="pod-desc">${plant.desc}</p><div class="pod-tags">${plant.tags.map(t=>`<span class="pod-tag">🏷 ${t}</span>`).join('')}</div><div style="display:flex; gap:12px;"><button class="btn-primary" onclick="openPlantModal('${plant.id}')">📖 Подробнее</button><button class="btn-outline" onclick="openAddToGardenModal('${plant.id}')">🌿 В мой сад</button></div></div></div>`; }
+    function resetPlantFilters(){
+        currentSearchQuery = '';
+        ['filterType','filterDifficulty','filterLight','filterClimate'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+        const searchInput = document.getElementById('heroSearch');
+        if(searchInput) searchInput.value = '';
+        applyFilters();
+    }
+
+    // Вспомогательные функции для карточек растений
+    const climateAbbr = { "Средняя полоса": "Ср.полоса", "Северо-Запад": "Сев-Зап", "Южные регионы": "Юг", "Урал и Сибирь": "Урал и Сиб.", "Дальний Восток": "Д.Восток" };
+    const getWaterText = (w) => { if(w==='💧') return '💧 Редкий (ограниченный)'; if(w==='💧💧') return '💧 Умеренный полив'; if(w==='💧💧💧') return '💧 Обильный полив'; return w; };
+
+    function renderPlants(list){ 
+        const grid = document.getElementById('plantsGrid'); 
+        if(!grid) return; 
+        if(!list.length){ 
+            const hasFilters = currentSearchQuery || ['filterType','filterDifficulty','filterLight','filterClimate'].some(id => { const el = document.getElementById(id); return el && el.value; }); 
+            grid.innerHTML = `<div class="empty-state-card" style="grid-column:1/-1;"><h3>Ничего не найдено</h3><p>Попробуйте изменить параметры фильтра или очистить поиск. Можно начать с более общего запроса или открыть все растения в энциклопедии.</p><div class="empty-state-actions"><button class="btn-primary" onclick="resetPlantFilters()">Сбросить фильтры</button>${hasFilters ? '' : '<button class="btn-outline" onclick="navigateTo(\'home\'); return false;">Вернуться на главную</button>'}</div></div>`; 
+            return; 
+        } 
+        
+        grid.innerHTML = list.map((p,i)=>{
+            const zones = (plantClimate[p.id] || []).map(z => climateAbbr[z] || z).join(', ');
+            return `<article class="plant-card" style="animation-delay:${i*0.04}s" onclick="openPlantModal('${p.id}')">
+                <div class="plant-card-img">${p.emoji}</div>
+                <div class="plant-card-body">
+                    <div class="plant-card-name">${p.name}</div>
+                    <div class="plant-card-latin">${p.latin}</div>
+                    <div class="plant-meta">
+                        <span class="plant-meta-item meta-tooltip" title="Освещение: растение лучше развивается при указанном режиме">☀️ ${p.light}</span>
+                        <span class="plant-meta-item meta-tooltip" title="Полив: потребность во влаге">${getWaterText(p.watering)}</span>
+                        <span class="plant-meta-item meta-tooltip" title="Регионы">🌡 ${zones || 'Все регионы'}</span>
+                    </div>
+                    <span class="difficulty ${p.difficulty==='easy'?'easy':p.difficulty==='medium'?'medium':'hard'}">${p.difficulty==='easy'?'✅ Начинающий':p.difficulty==='medium'?'⚙️ Средний':'⭐ Опытный'}</span>
+                </div>
+            </article>`;
+        }).join(''); 
+    }
+
+    let currentSearchQuery = '';
+    function applyFilters(){ const type = document.getElementById('filterType')?.value || ''; const difficultyRaw = document.getElementById('filterDifficulty')?.value || ''; const light = document.getElementById('filterLight')?.value || ''; const climate = document.getElementById('filterClimate')?.value || ''; const difficultyMap = { 'Начинающий': 'easy', 'Средний': 'medium', 'Опытный': 'hard' }; const difficulty = difficultyMap[difficultyRaw] || ''; const filtered = plants.filter(p => { if (type && p.type !== type) return false; if (difficulty && p.difficulty !== difficulty) return false; if (light && p.light !== light) return false; if (climate) { const allowed = plantClimate[p.id] || []; if (!allowed.includes(climate)) return false; } if (currentSearchQuery) { const q = currentSearchQuery.toLowerCase(); if (!(p.name.toLowerCase().includes(q) || p.latin.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)))) return false; } return true; }); renderPlants(filtered); }
+    const months = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+    function renderTimeline(label, activeMonths) {
+        return `<div class="timeline-label">${label}</div><div class="timeline-bar">${months.map((m,i)=>{
+            const isActive = activeMonths.includes(i+1);
+            const monthNum = i+1;
+            const clickAttr = isActive ? ` onclick="goToCalendarMonth(${monthNum})" title="Перейти к ${m} в календаре" style="cursor:pointer;"` : '';
+            return `<div class="timeline-cell ${isActive?'active':''}"${clickAttr}>${m}</div>`;
+        }).join('')}</div>`;
+    }
+    function goToCalendarMonth(monthNum) {
+        closeModal('plantModal');
+        navigateTo('calendar');
+        setTimeout(function() {
+            initCalendar();
+            const calGrid = document.getElementById('calendarGrid');
+            if (!calGrid) return;
+            const monthBtns = calGrid.querySelectorAll('.cal-month');
+            if (monthBtns[monthNum-1]) {
+                monthBtns[monthNum-1].click();
+                monthBtns[monthNum-1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 100);
+    }
+    
+    function openPlantModal(id){ 
+        const p = plants.find(x=>x.id===id); 
+        if(!p) return; 
+        const sowHTML = p.sowMonths.length ? renderTimeline('🌱 Посев / посадка',p.sowMonths) : ''; 
+        const bloomHTML = p.bloomMonths.length ? renderTimeline('🌸 Цветение',p.bloomMonths) : ''; 
+        const harvestHTML = p.harvestMonths.length ? renderTimeline('🍎 Сбор урожая',p.harvestMonths) : ''; 
+        
+        const zones = (plantClimate[p.id] || []).map(z => climateAbbr[z] || z).join(', ');
+
+        document.getElementById('plantModalBody').innerHTML = `
+            <div class="plant-detail-header">
+                <div class="plant-detail-img">${p.emoji}</div>
+                <div>
+                    <h2>${p.name}</h2>
+                    <p style="font-style:italic;color:var(--clr-text-muted);margin-bottom:8px;">${p.latin}</p>
+                    <span class="difficulty ${p.difficulty==='easy'?'easy':p.difficulty==='medium'?'medium':'hard'}">${p.difficulty==='easy'?'✅ Начинающий':p.difficulty==='medium'?'⚙️ Средний':'⭐ Опытный'}</span>
+                </div>
+            </div>
+            <p style="color:var(--clr-text-muted);">${p.desc}</p>
+            <div class="plant-chars">
+                <div class="plant-char">☀️ <strong>Освещение:</strong>&nbsp;${p.light}</div>
+                <div class="plant-char"><strong>Полив:</strong>&nbsp;${getWaterText(p.watering)}</div>
+                <div class="plant-char">🌡 <strong>Регионы:</strong>&nbsp;${zones || 'Все регионы'}</div>
+                <div class="plant-char">🏷 <strong>Тип:</strong>&nbsp;${p.tags[0]}</div>
+            </div>
+            <h3>📅 Сроки работ</h3>
+            ${sowHTML}${bloomHTML}${harvestHTML}
+            <h3>🌿 Советы по уходу</h3>
+            <p style="color:var(--clr-text-muted);font-size:0.9rem;">Регулярный полив, подкормка комплексным удобрением раз в 2–3 недели. Своевременно удаляйте сорняки и проводите профилактику болезней.</p>
+            <div style="display:flex;gap:12px;margin-top:20px;">
+                <button class="btn-primary" onclick="openAddToGardenModal('${p.id}')">🌿 Добавить в сад</button>
+                <button class="btn-outline" onclick="closeModal('plantModal')">✕ Закрыть</button>
+            </div>`; 
+        openModal('plantModal'); 
+    }
+    
+    function getGardenPlants() {
+        return JSON.parse(localStorage.getItem('gardenPlants') || '[]');
+    }
+
+    function saveGardenPlants(arr) {
+        localStorage.setItem('gardenPlants', JSON.stringify(arr));
+    }
+    
+    function openAddToGardenModal(plantId){ 
+        if(!currentUser){ openModal('loginModal'); return; } 
+        const plant = plants.find(p => p.id === plantId); 
+        if(!plant) return; 
+        
+        let garden = getGardenPlants(); 
+        if(garden.find(p => p.id === plantId)){ 
+            alert(`🌿 "${plant.name}" уже есть в вашем саду!`); 
+            return; 
+        } 
+        
+        document.getElementById('gardenNotePlantId').value = plantId; 
+        document.getElementById('gardenNoteText').value = ''; 
+        document.getElementById('gardenNoteTitle').textContent = `Добавить ${plant.name} в сад`; 
+        openModal('gardenNoteModal'); 
+    }
+    
+    function saveGardenNote(){ 
+        const plantId = document.getElementById('gardenNotePlantId').value; 
+        const notes = document.getElementById('gardenNoteText').value.trim(); 
+        let garden = getGardenPlants(); 
+        const plant = plants.find(p => p.id === plantId); 
+        
+        if(!plant) {
+            closeModal('gardenNoteModal'); 
+            return; 
+        }
+
+        const existingIndex = garden.findIndex(p => p.id === plantId);
+
+        if(existingIndex !== -1) {
+            garden[existingIndex].notes = notes;
+            saveGardenPlants(garden);
+            closeModal('gardenNoteModal'); 
+            renderGarden(); 
+            return;
+        }
+        
+        const gardenPlant = { ...plant, addedDate: new Date().toISOString().slice(0,10), notes: notes }; 
+        garden.push(gardenPlant); 
+        saveGardenPlants(garden); 
+        addGardenEventToDiary(plant.name, gardenPlant.addedDate); 
+        closeModal('gardenNoteModal'); 
+        renderGarden(); 
+        
+        const leaf = document.createElement('span'); 
+        leaf.className='leaf-anim'; 
+        leaf.textContent='🍃'; 
+        document.body.appendChild(leaf); 
+        setTimeout(()=>leaf.remove(),1100); 
+    }
+
+    function confirmRemoveFromGarden(plantId){ const plant = plants.find(p => p.id === plantId); const name = plant ? plant.name : 'растение'; document.getElementById('confirmTitle').textContent = 'Удаление растения'; document.getElementById('confirmMessage').textContent = `Вы уверены, что хотите удалить "${name}" из сада?`; document.getElementById('confirmOkBtn').onclick = function(){ closeModal('confirmModal'); let garden = getGardenPlants(); garden = garden.filter(p => p.id !== plantId); saveGardenPlants(garden); renderGarden(); }; openModal('confirmModal'); }
+    function renderGarden(){ const container = document.getElementById('gardenPlantsContainer'); const catContainer = document.getElementById('gardenCategories'); if(!container) return; const garden = getGardenPlants(); if(!garden.length){ container.innerHTML = '<div class="empty-state-card" style="grid-column:1/-1;"><h3>Ваш сад пока пуст</h3><p>Добавьте растения из энциклопедии, чтобы отслеживать их состояние, заметки и прогресс по сезонам.</p><div class="empty-state-actions"><button class="btn-primary" onclick="navigateTo(\'encyclopedia\'); return false;">Перейти в энциклопедию</button></div></div>'; if(catContainer) catContainer.innerHTML = ''; return; } const types = [...new Set(garden.map(p => p.type))]; const typeNames = { vegetable: '🥬 Овощи', fruit: '🍎 Фрукты', berry: '🍓 Ягоды', flower: '🌸 Цветы', tree: '🌳 Деревья', herb: '🌿 Травы', shrub: '🌳 Кустарники' }; if(catContainer){ catContainer.innerHTML = `<span class="garden-cat-pill active" data-type="all" onclick="filterGardenCategory('all')">Все</span>`; types.forEach(t => { catContainer.innerHTML += `<span class="garden-cat-pill" data-type="${t}" onclick="filterGardenCategory('${t}')">${typeNames[t] || t}</span>`; }); } renderGardenPlants(garden); }
+    function filterGardenCategory(type){ document.querySelectorAll('#gardenCategories .garden-cat-pill').forEach(el => el.classList.remove('active')); const activePill = document.querySelector(`#gardenCategories .garden-cat-pill[data-type="${type}"]`); if(activePill) activePill.classList.add('active'); const garden = getGardenPlants(); const filtered = type === 'all' ? garden : garden.filter(p => p.type === type); renderGardenPlants(filtered); }
+    function getPlantProgress(plant){ const now = new Date(); const month = now.getMonth() + 1; if (plant.harvestMonths.includes(month)) return { stage: 'Сбор урожая', percent: 100 }; if (plant.bloomMonths.includes(month)) return { stage: 'Цветение', percent: 75 }; if (plant.sowMonths.includes(month)) return { stage: 'Посев / Посадка', percent: 25 }; const allMonths = [...plant.sowMonths, ...plant.bloomMonths, ...plant.harvestMonths].sort((a,b)=>a-b); if (allMonths.length && month > allMonths[allMonths.length-1]) return { stage: 'Завершён', percent: 100 }; if (allMonths.length && month < allMonths[0]) return { stage: 'Ожидание', percent: 5 }; return { stage: 'Рост', percent: 50 }; }
+    
+    function renderGardenPlants(list){ 
+        const container = document.getElementById('gardenPlantsContainer'); 
+        if(!list.length){ 
+            container.innerHTML = '<p style="color:var(--clr-text-muted);text-align:center;">Нет растений в этой категории.</p>'; 
+            return; 
+        } 
+        container.innerHTML = list.map(p => { 
+            const progress = getPlantProgress(p);
+            const diaryEntries = getDiaryEntries();
+            const plantTasks = diaryEntries.flatMap(d => d.entries.filter(e => e.text.includes(p.name)));
+            const doneTasks = plantTasks.filter(e => e.done).length;
+            const totalTasks = plantTasks.length;
+            const diaryInfo = totalTasks > 0 ? `<div style="font-size:0.8rem; color:var(--clr-text-muted); margin-top:6px;">📖 Дневник: ${doneTasks}/${totalTasks} задач выполнено <button class="btn-outline" style="font-size:0.75rem; padding:2px 8px; margin-left:6px;" onclick="navigateTo('diary')">Открыть</button></div>` : `<div style="font-size:0.8rem; color:var(--clr-text-muted); margin-top:6px;">📖 <button class="btn-outline" style="font-size:0.75rem; padding:2px 8px;" onclick="navigateTo('diary')">Вести дневник</button></div>`;
+            return `<div class="garden-plant-card"><button class="garden-remove-btn" title="Удалить" onclick="confirmRemoveFromGarden('${p.id}')">✕</button><div class="garden-plant-header"><span class="garden-plant-emoji">${p.emoji}</span><div><div class="garden-plant-name">${p.name}</div><div class="garden-plant-date">📅 Добавлено: ${p.addedDate || '—'}</div></div></div><div style="font-size:0.85rem; color:var(--clr-text-muted);">🌱 Статус: ${progress.stage}</div><div class="garden-progress-bar"><div class="garden-progress-fill" style="width:${progress.percent}%;"></div></div>${diaryInfo}${p.notes ? `<div style="font-size:0.85rem; color:var(--clr-text-muted); margin-top: 8px;">📝 ${p.notes}</div>` : ''}<button class="btn-outline" style="margin-top:10px; font-size:0.8rem;" onclick="editGardenNote('${p.id}')">✏️ Изменить заметку</button></div>`; 
+        }).join(''); 
+    }
+    
+    function editGardenNote(plantId){ 
+        let garden = getGardenPlants(); 
+        const gPlant = garden.find(p => p.id === plantId); 
+        if(!gPlant) return; 
+        document.getElementById('gardenNotePlantId').value = plantId; 
+        document.getElementById('gardenNoteText').value = gPlant.notes || ''; 
+        document.getElementById('gardenNoteTitle').textContent = `Заметка: ${gPlant.name}`; 
+        openModal('gardenNoteModal'); 
+    }
+    
+    function initCalendar(){ const calGrid = document.getElementById('calendarGrid'); if(!calGrid || calGrid.children.length>0) return; for(let m=1; m<=12; m++){ const d = calendarData[m]; const btn = document.createElement('div'); btn.className='cal-month'; btn.innerHTML = `<div class="month-num">${String(m).padStart(2,'0')}</div><div class="month-name">${d.emoji} ${d.name}</div>`; btn.addEventListener('click', ()=>{ const detail = document.getElementById('calDetail'); document.querySelectorAll('#calendarGrid .cal-month').forEach(b=>b.classList.remove('active')); if(activeCalendarMonth===m){ detail.classList.remove('visible'); activeCalendarMonth=null; return; } btn.classList.add('active'); activeCalendarMonth=m; showMonthDetail(m); detail.classList.add('visible'); detail.scrollIntoView({behavior:'smooth',block:'nearest'}); }); calGrid.appendChild(btn); } const climateSelect = document.getElementById('climateZoneSelect'); if(climateSelect){ if(currentCalendarClimate) climateSelect.value = currentCalendarClimate; climateSelect.addEventListener('change', updateCalendarClimate); } }
+    function highlightCurrentMonthCalendar(){ const now = new Date(); const currentMonth = now.getMonth() + 1; const calGrid = document.getElementById('calendarGrid'); if(!calGrid) return; const monthsElements = calGrid.querySelectorAll('.cal-month'); monthsElements.forEach((el, i) => { el.classList.remove('active'); if((i+1) === currentMonth) { el.classList.add('active'); activeCalendarMonth = currentMonth; showMonthDetail(currentMonth); document.getElementById('calDetail').classList.add('visible'); } }); }
+    function showMonthDetail(monthNum){ const d = calendarData[monthNum]; const tasks = filterTasksByType(d.tasks, currentCalendarFilter); document.getElementById('calDetailTitle').textContent = `${d.emoji} ${d.name} — задачи садовода (${climateOffset[currentCalendarClimate]?.desc || 'стандартные сроки'})`; document.getElementById('calTasksList').innerHTML = tasks.length ? tasks.map(t=>`<div class="cal-task"><div class="cal-task-dot dot-${t.type}"></div><div>${t.text}</div></div>`).join('') : '<div class="empty-state-card" style="grid-column:1/-1;"><h3>Нет задач для этого фильтра</h3><p>Попробуйте переключить тип работ или выбрать другой месяц.</p></div>'; }
+    function updateCalendarClimate(){ const select = document.getElementById('climateZoneSelect'); currentCalendarClimate = select.value || 'middle'; localStorage.setItem('calendarClimate', currentCalendarClimate); if(activeCalendarMonth) showMonthDetail(activeCalendarMonth); }
+    function filterCalendarTasks(type){ currentCalendarFilter = type; document.querySelectorAll('#calendarTaskFilter .task-filter-pill').forEach(el => el.classList.remove('active')); const activePill = document.querySelector(`#calendarTaskFilter .task-filter-pill[data-type="${type}"]`); if(activePill) activePill.classList.add('active'); if(activeCalendarMonth) showMonthDetail(activeCalendarMonth); }
+    function filterTasksByType(tasks, type){ if(type === 'all') return tasks; return tasks.filter(t => t.type === type); }
+    function printCalendar(){ if(!activeCalendarMonth) { alert('Выберите месяц для печати'); return; } const d = calendarData[activeCalendarMonth]; const tasks = filterTasksByType(d.tasks, currentCalendarFilter); const printWindow = window.open('','_blank','width=800,height=600'); printWindow.document.write(`<html><head><title>Календарь садовода — ${d.name}</title><style>body{font-family:sans-serif;padding:20px;color:#2c3320;}h1{color:#3d6b2c;}li{margin:6px 0;}</style></head><body><h1>${d.emoji} ${d.name} — задачи садовода</h1><p>${climateOffset[currentCalendarClimate]?.desc || ''}</p><ul>${tasks.map(t=>`<li>${t.text}</li>`).join('')}</ul></body></html>`); printWindow.document.close(); printWindow.focus(); setTimeout(()=> printWindow.print(), 300); }
+    
+    // Отзывы
+    const defaultReviews = [ { username:'Ирина Степанова', text:'Пользуюсь Зелёным справочником второй год. Наконец-то нашла точную информацию по срокам посева для нашего региона — Сибири.', rating:5, date:'2025-03-15' }, { username:'Алексей Воронов', text:'Таблица совместимости — просто находка. Раньше сажал всё подряд, не понимая, почему урожай скудный. Живу в Ростове-на-Дону.', rating:5, date:'2025-05-20' }, { username:'Наталья Орлова', text:'Использую справочник для консультации клиентов при ландшафтном проектировании. Информация актуальная, карточки подробные. Подмосковье.', rating:4, date:'2025-06-10' }, { username:'Светлана Ким', text:'Очень выручил календарь садовода. В Приморском крае свой микроклимат, но с справочником легко адаптировать сроки. Рекомендую!', rating:5, date:'2025-02-20' }, { username:'Дмитрий Зубов', text:'Добавил берёзу и сосну на участке в Карелии. Раздел про деревья помог выбрать морозостойкие сорта. Спасибо!', rating:5, date:'2025-04-01' }, { username:'Ольга Белова', text:'Краснодарский край, выращиваем персики и виноград. Справочник помог разобраться с болезнями косточковых. Всё чётко и по делу.', rating:4, date:'2025-07-12' }, { username:'Роман Гареев', text:'Из Уфы. Раньше не знал, что смородина и крыжовник совместимы. Урожай увеличился в два раза после использования вашей таблицы совместимости.', rating:5, date:'2025-03-28' }, { username:'Елена Миронова', text:'Республика Коми. Короткое лето — здесь каждый день на счету. Календарь сезонных работ просто спасение. Очень удобный интерфейс.', rating:5, date:'2025-06-05' }, { username:'Андрей Клюев', text:'Калининградская область, ветра и высокая влажность. Нашёл в энциклопедии сорта, устойчивые к мучнистой росе. Очень доволен.', rating:4, date:'2025-05-30' }, { username:'Татьяна Леонова', text:'Новосибирск. Впервые вырастила баклажаны благодаря советам из раздела овощей. Спасибо всей команде!', rating:5, date:'2025-08-15' }, { username:'Виктор Сомов', text:'Алтайский край. Морозы до -40. Яблони, рекомендованные в справочнике, пережили уже две зимы. Информация проверенная.', rating:5, date:'2025-01-10' }, { username:'Мария Фёдорова', text:'Дача в Тверской области. Благодаря популярным запросам быстро нашла, почему желтеют листья огурцов. И ответ — верный!', rating:5, date:'2025-07-20' }, { username:'Павел Никитин', text:'Екатеринбург. Выращиваю томаты в теплице. Таблица совместимости подсказала удачное соседство с базиликом — фитофтора отступила.', rating:5, date:'2025-08-01' }, { username:'Юлия Савельева', text:'Волгоградская область, засушливое лето. Советы по поливу и мульчированию сохранили урожай перцев. Очень полезный ресурс.', rating:4, date:'2025-09-02' }, { username:'Сергей Ларин', text:'Архангельская область. Благодаря календарю не пропустил сроки посева рассады. Удобно, что всё по месяцам расписано.', rating:5, date:'2025-02-15' }, { username:'Анна Коршунова', text:'Владивосток. Экзотические для нас культуры типа базилика прекрасно взошли. Энциклопедия помогла и с поливом, и с подкормкой.', rating:5, date:'2025-04-20' }, { username:'Игорь Тимофеев', text:'Белгородская область. Давно искал толковый справочник по деревьям. Очень подробно про обрезку яблонь и груш. Пять баллов.', rating:5, date:'2025-03-05' }, { username:'Валентина Егорова', text:'Сахалин. Много дождей, сложно с томатами. В справочнике подобрала сорта для влажного климата. Теперь с урожаем.', rating:5, date:'2025-08-28' }, { username:'Николай Бессонов', text:'Курганская область. Суровые зимы, но смородина и малина, рекомендованные в справочнике, радуют каждый год.', rating:4, date:'2025-06-22' }, { username:'Людмила Котова', text:'Севастополь. Выращиваю лаванду и розмарин. Справочник помог спланировать посадки так, чтобы они цвели всё лето.', rating:5, date:'2025-05-10' } ];
+    function getReviews() {
+        return JSON.parse(localStorage.getItem('reviews') || '[]');
+    }
+
+    function saveReviews(reviews) {
+        localStorage.setItem('reviews', JSON.stringify(reviews));
+    }
+    function renderTestimonials(){ const grid = document.getElementById('testimonialsGrid'); if(!grid) return; const userReviews = getReviews().map(r => ({ ...r, custom: true })); const allReviews = [...defaultReviews.map(r => ({ ...r, custom: false })), ...userReviews]; grid.innerHTML = allReviews.map(r=>`<article class="testimonial-card">${r.custom && currentUser && r.username === currentUser.username ? `<button type="button" class="testimonial-delete-btn" title="Удалить отзыв" data-review-id="${String(r.id).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}" onclick="deleteUserReview(event, '${String(r.id).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}' )">🗑️</button>` : ''}<div class="testimonial-quote">"</div><p class="testimonial-text">${escapeHtml(r.text)}</p><div class="testimonial-author"><div class="author-avatar">👤</div><div><div class="author-name">${escapeHtml(r.username)}</div><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div></div></article>`).join(''); }
+    function deleteUserReview(event, reviewId) { if (event) { event.preventDefault(); event.stopPropagation(); } if (!currentUser) return; const reviewKey = String(reviewId); document.getElementById('confirmTitle').textContent = 'Удаление отзыва'; document.getElementById('confirmMessage').textContent = 'Вы уверены, что хотите удалить этот отзыв?'; const okBtn = document.getElementById('confirmOkBtn'); okBtn.onclick = function() { closeModal('confirmModal'); const reviews = getReviews(); const updated = reviews.filter(r => String(r.id) !== reviewKey); saveReviews(updated); renderTestimonials(); }; openModal('confirmModal'); }
+    function handleWriteReview(){ if(!currentUser){ openModal('loginModal'); return; } const form = document.getElementById('reviewFormContainer'); form.style.display = 'block'; document.getElementById('writeReviewBtn').style.display = 'none'; form.scrollIntoView({behavior:'smooth'}); }
+    function submitReview(){ if(!currentUser){ alert('Войдите, чтобы оставить отзыв'); return; } const text = document.getElementById('reviewText').value.trim(); const ratingInput = document.querySelector('input[name="rating"]:checked'); const errorEl = document.getElementById('reviewError'); errorEl.style.display = 'none'; if(!text || !ratingInput){ errorEl.textContent = 'Заполните текст и поставьте оценку'; errorEl.style.display = 'block'; return; } const rating = parseInt(ratingInput.value); const reviewId = Date.now().toString(36) + Math.random().toString(36).substr(2, 5); const reviews = getReviews(); reviews.push({ id: reviewId, username: currentUser.username, text, rating, date: new Date().toISOString().slice(0,10) }); saveReviews(reviews); document.getElementById('reviewText').value = ''; ratingInput.checked = false; document.getElementById('reviewFormContainer').style.display = 'none'; document.getElementById('writeReviewBtn').style.display = 'inline-flex'; renderTestimonials(); }
+    
+    function openModal(id) {
+        document.getElementById(id).classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('visible');
+        document.body.style.overflow = '';
+    }
+
+    function closeModalOnOverlay(e, id) {
+        if (e.target === e.currentTarget) closeModal(id);
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.visible').forEach(m => {
+                m.classList.remove('visible');
+                document.body.style.overflow = '';
+            });
+        }
+    });
+    
+    function submitForm(e) {
+        if (e) e.preventDefault();
+        var name = document.getElementById('contactName').value.trim();
+        var email = document.getElementById('contactEmail').value.trim();
+        var message = document.getElementById('contactMessage').value.trim();
+        var errorEl = document.getElementById('contactError');
+        var successEl = document.getElementById('contactSuccess');
+        errorEl.style.display = 'none';
+        successEl.style.display = 'none';
+        if (!name) { errorEl.textContent = 'Введите ваше имя'; errorEl.style.display = 'block'; return; }
+        if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) { errorEl.textContent = 'Введите корректный email'; errorEl.style.display = 'block'; return; }
+        if (!message) { errorEl.textContent = 'Напишите ваш вопрос'; errorEl.style.display = 'block'; return; }
+        
+        var contacts = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+        contacts.push({ name: name, email: email, message: message, date: new Date().toISOString() });
+        localStorage.setItem('contactMessages', JSON.stringify(contacts));
+        var mailto = 'mailto:info.zeleniy-spravochnik@mail.ru'
+            + '?subject=' + encodeURIComponent('Вопрос от ' + name)
+            + '&body=' + encodeURIComponent('Имя: ' + name + '\nEmail: ' + email + '\n\n' + message);
+        window.location.href = mailto;
+        document.getElementById('contactName').value = '';
+        document.getElementById('contactEmail').value = '';
+        document.getElementById('contactMessage').value = '';
+        successEl.style.display = 'block';
+    }
+    
+    function performSearch() {
+        const query = document.getElementById('heroSearch').value.trim();
+        if (!query) return;
+        const q = query.toLowerCase();
+        const pestsMatch = Object.values(plantPestsDB).some(list =>
+            list.some(pest => pest.name.toLowerCase().includes(q) || pest.desc.toLowerCase().includes(q))
+        );
+        const plantsMatch = plants.some(p =>
+            p.name.toLowerCase().includes(q) || p.latin.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q))
+        );
+        const pestKeywords = ['болезнь','болезни','вредитель','вредители','роса','тля','фитофтор','гниль','парша','жук','клещ','пятн'];
+        const isPestQuery = pestKeywords.some(kw => q.includes(kw));
+        if (isPestQuery && pestsMatch) {
+            navigateTo('pests');
+        } else if (plantsMatch) {
+            currentSearchQuery = query;
+            navigateTo('encyclopedia');
+        } else if (pestsMatch) {
+            navigateTo('pests');
+        } else {
+            currentSearchQuery = query;
+            navigateTo('encyclopedia');
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchBtn = document.querySelector('.hero-search-btn');
+        const searchInput = document.getElementById('heroSearch');
+        if (searchBtn && searchInput) {
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+        const navToggle = document.getElementById('navToggle');
+        if (navToggle) navToggle.addEventListener('click', toggleMobileNav);
+        document.querySelectorAll('#siteNav a').forEach(a => a.addEventListener('click', closeMobileNav));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+    });
+    
+    // Дневник
+    function getDiaryEntries() {
+        return JSON.parse(localStorage.getItem('diaryEntries') || '[]');
+    }
+
+    function saveDiaryEntries(arr) {
+        localStorage.setItem('diaryEntries', JSON.stringify(arr));
+    }
+    
+    function loadDiaryDate(){ const dateStr = document.getElementById('diaryDate').value; if(!dateStr) return; const entries = getDiaryEntries(); const dayEntry = entries.find(e => e.date === dateStr); const monthTasks = calendarData[new Date(dateStr).getMonth() + 1]?.tasks || []; const container = document.getElementById('diaryContent'); let html = `<h3>📋 Задачи на ${dateStr}</h3>`; if(monthTasks.length){ html += `<div style="margin-bottom:20px;"><strong>Рекомендованные работы:</strong><ul>${monthTasks.map(t=>`<li>${t.text}</li>`).join('')}</ul></div>`; } const userTasks = dayEntry?.entries || []; if(userTasks.length){ html += `<div>`; userTasks.forEach((t, idx) => { const typeLabel = {seed:'🌱 Посев', care:'💧 Уход', harvest:'✂️ Сбор', prep:'🛠 Подготовка'}[t.type] || t.type; html += `<div class="diary-entry ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleDiaryTask('${dateStr}', ${idx}, this.checked)"><span class="diary-task-text">${t.text}</span><span class="diary-task-type task-type ${t.type}">${typeLabel}</span><button class="diary-delete-btn" title="Удалить задачу" onclick="deleteDiaryTask('${dateStr}', ${idx})">🗑️</button></div>`; }); html += `</div>`; } else { html += `<p style="color:var(--clr-text-muted);">Нет сохранённых задач на эту дату.</p>`; } if(dayEntry?.notes){ html += `<div style="margin-top:16px; background:var(--clr-bg2); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;"><div><strong>📝 Личные заметки:</strong> ${dayEntry.notes}</div><button class=\"btn-outline\" style=\"font-size:0.8rem;white-space:nowrap;\" onclick=\"openAddNoteModal('${dateStr}')\" >✏️ Изменить</button></div>`; } else { html += `<div style="margin-top:16px;"><button class=\"btn-outline\" onclick=\"openAddNoteModal('${dateStr}')\" >📝 Добавить заметку</button></div>`; } container.innerHTML = html; }
+    function openAddDiaryTaskModal(){ const dateStr = document.getElementById('diaryDate').value; if(!dateStr) { alert('Выберите дату'); return; } document.getElementById('diaryTaskDate').value = dateStr; document.getElementById('diaryTaskText').value = ''; document.getElementById('diaryTaskType').value = 'care'; document.getElementById('diaryTaskError').style.display = 'none'; openModal('diaryTaskModal'); }
+    function saveDiaryTaskFromModal(){ const dateStr = document.getElementById('diaryTaskDate').value; const text = document.getElementById('diaryTaskText').value.trim(); const type = document.getElementById('diaryTaskType').value; const errorEl = document.getElementById('diaryTaskError'); errorEl.style.display = 'none'; if(!text) { errorEl.textContent = 'Введите описание задачи'; errorEl.style.display = 'block'; return; } const entries = getDiaryEntries(); let dayEntry = entries.find(e => e.date === dateStr); if(!dayEntry){ dayEntry = { date: dateStr, entries: [], notes: '' }; entries.push(dayEntry); } dayEntry.entries.push({ text, type, done: false }); saveDiaryEntries(entries); closeModal('diaryTaskModal'); loadDiaryDate(); }
+    
+    function openAddNoteModal(dateStr) {
+        const entries = getDiaryEntries();
+        const dayEntry = entries.find(e => e.date === dateStr);
+        document.getElementById('diaryNoteDate').value = dateStr;
+        document.getElementById('diaryNoteText').value = dayEntry?.notes || '';
+        openModal('diaryNoteModal');
+    }
+    
+    function saveDiaryNote() {
+        const dateStr = document.getElementById('diaryNoteDate').value;
+        const noteText = document.getElementById('diaryNoteText').value.trim();
+        const entries = getDiaryEntries();
+        let dayEntry = entries.find(e => e.date === dateStr);
+        if (!dayEntry) { dayEntry = { date: dateStr, entries: [], notes: '' }; entries.push(dayEntry); }
+        dayEntry.notes = noteText;
+        if (!dayEntry.notes && !dayEntry.entries.length) {
+            const idx = entries.indexOf(dayEntry); entries.splice(idx, 1);
+        }
+        saveDiaryEntries(entries);
+        closeModal('diaryNoteModal');
+        loadDiaryDate();
+    }
+    
+    function addGardenEventToDiary(plantName, dateStr) {
+        const entries = getDiaryEntries();
+        let dayEntry = entries.find(e => e.date === dateStr);
+        if (!dayEntry) { dayEntry = { date: dateStr, entries: [], notes: '' }; entries.push(dayEntry); }
+        const alreadyExists = dayEntry.entries.some(e => e.text.includes(plantName) && e.type === 'seed');
+        if (!alreadyExists) {
+            dayEntry.entries.push({ text: 'Добавлено в сад: ' + plantName, type: 'seed', done: false });
+            saveDiaryEntries(entries);
+        }
+    }
+    
+    function toggleDiaryTask(dateStr, idx, checked){ const entries = getDiaryEntries(); const dayEntry = entries.find(e => e.date === dateStr); if(dayEntry && dayEntry.entries[idx]){ dayEntry.entries[idx].done = checked; saveDiaryEntries(entries); loadDiaryDate(); } }
+    function deleteDiaryTask(dateStr, idx) { document.getElementById('confirmTitle').textContent = 'Удаление задачи'; document.getElementById('confirmMessage').textContent = 'Вы уверены, что хотите удалить эту задачу?'; document.getElementById('confirmOkBtn').onclick = function() { closeModal('confirmModal'); const entries = getDiaryEntries(); const dayEntry = entries.find(e => e.date === dateStr); if (dayEntry) { dayEntry.entries.splice(idx, 1); if (dayEntry.entries.length === 0 && !dayEntry.notes) { const index = entries.indexOf(dayEntry); entries.splice(index, 1); } saveDiaryEntries(entries); loadDiaryDate(); } }; openModal('confirmModal'); }
+    
+    // Болезни
+    function initPestsPage(){ const combobox = document.getElementById('pestCombobox'); if (!combobox || combobox.dataset.initialized) return; combobox.dataset.initialized = 'true'; const input = combobox.querySelector('.combobox-input'); const hidden = document.getElementById('pestPlantSelect'); const dropdown = combobox.querySelector('.combobox-dropdown'); const grouped = {}; plants.forEach(p => { if (!grouped[p.type]) grouped[p.type] = []; grouped[p.type].push(p); }); const typeNames = { vegetable:'🥬 Овощи', fruit:'🍎 Фрукты', berry:'🍓 Ягоды', flower:'🌸 Цветы', tree:'🌳 Деревья', herb:'🌿 Травы', shrub:'🌳 Кустарники' }; function buildItems(filter = ''){ const f = filter.toLowerCase(); const items = []; for (const [type, plantList] of Object.entries(grouped)) { const filteredPlants = plantList.filter(p => p.name.toLowerCase().includes(f) || p.latin.toLowerCase().includes(f)); if (filteredPlants.length > 0) { items.push({ type: 'group', label: typeNames[type] || type }); filteredPlants.forEach(p => items.push({ type: 'plant', id: p.id, name: p.name, emoji: p.emoji })); } } return items; } function renderDropdown(items) { dropdown.innerHTML = ''; if (items.length === 0) { dropdown.innerHTML = '<div class="combobox-no-results">Ничего не найдено. Попробуйте написать часть названия растения или выбрать другой запрос.</div>'; return; } items.forEach(item => { if (item.type === 'group') { const div = document.createElement('div'); div.className = 'combobox-group'; div.textContent = item.label; dropdown.appendChild(div); } else { const div = document.createElement('div'); div.className = 'combobox-item'; div.dataset.value = item.id; div.innerHTML = `${item.emoji} ${item.name}`; div.addEventListener('click', () => { hidden.value = item.id; input.value = item.name; dropdown.style.display = 'none'; renderPests(); }); dropdown.appendChild(div); } }); } function filterAndShow() { const filter = input.value; const items = buildItems(filter); renderDropdown(items); dropdown.style.display = 'block'; } input.addEventListener('focus', filterAndShow); input.addEventListener('input', filterAndShow); input.addEventListener('blur', () => { setTimeout(() => { dropdown.style.display = 'none'; }, 150); }); dropdown.addEventListener('mousedown', (e) => e.preventDefault()); document.addEventListener('click', (e) => { if (!combobox.contains(e.target)) dropdown.style.display = 'none'; }); }
+    function renderPests(){ const plantId = document.getElementById('pestPlantSelect').value; const container = document.getElementById('pestsContainer'); if(!container) return; if(!plantId){ container.innerHTML = '<div class="empty-state-card"><h3>Выберите растение</h3><p>Подсказки по болезням и вредителям появятся после выбора культуры. Начните вводить название в поле поиска выше.</p></div>'; return; } const pests = plantPestsDB[plantId] || []; const plant = plants.find(p => p.id === plantId); if(!pests.length){ container.innerHTML = '<div class="empty-state-card"><h3>Данных пока нет</h3><p>Для этого растения ещё не добавлены типичные болезни и вредители. Попробуйте другую культуру или вернитесь позже.</p></div>'; return; } container.innerHTML = pests.map(pest => { const dangerClass = `danger-${pest.danger}`; return `<div class="pest-card ${dangerClass}"><div class="pest-header"><span class="pest-emoji">${pest.emoji}</span><div><div class="pest-name">${escapeHtml(pest.name)} ${pest.type==='disease'?'(болезнь)':'(вредитель)'}</div><span style="font-size:0.8rem; color:var(--clr-text-muted);">Опасность: ${pest.danger==='high'?'⚠️ Высокая':pest.danger==='medium'?'⚡ Средняя':'✅ Низкая'}</span></div></div><p style="line-height:1.75;">${escapeHtml(pest.desc)}</p><div class="treatment-tabs"><span class="treatment-tab active" onclick="switchTreatmentTab(this, 'organic', '${plantId}', '${pest.id}')">🌿 Народное</span><span class="treatment-tab" onclick="switchTreatmentTab(this, 'bio', '${plantId}', '${pest.id}')">🦠 Биопрепараты</span><span class="treatment-tab" onclick="switchTreatmentTab(this, 'chemical', '${plantId}', '${pest.id}')">🧪 Химия</span></div><div class="treatment-content" id="treatment-${pest.id}">${pest.treatment_organic}</div></div>`; }).join(''); }
+    function switchTreatmentTab(el, type, plantId, pestId){ const card = el.closest('.pest-card'); card.querySelectorAll('.treatment-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); const pest = plantPestsDB[plantId]?.find(p => p.id === pestId); if(pest){ const contentDiv = document.getElementById(`treatment-${pestId}`); if(type === 'organic') contentDiv.textContent = pest.treatment_organic; else if(type === 'bio') contentDiv.textContent = pest.treatment_bio; else contentDiv.textContent = pest.treatment_chemical; } }
+    
+    // Основная навигация
+    function renderPage(page){ document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); const pageEl = document.getElementById('page-' + page); if(pageEl) pageEl.classList.add('active'); document.querySelectorAll('nav a').forEach(a => a.classList.remove('active')); const activeLink = document.querySelector(`nav a[data-page="${page}"]`); if(activeLink) activeLink.classList.add('active'); closeMobileNav(); if(page === 'encyclopedia') applyFilters(); if(page === 'calendar') { initCalendar(); highlightCurrentMonthCalendar(); } if(page === 'testimonials') renderTestimonials(); if(page === 'garden') renderGarden(); if(page === 'home') { renderSeasonalNow(); renderPlantOfDay(); } if(page === 'diary') { document.getElementById('diaryDate').value = new Date().toISOString().slice(0,10); loadDiaryDate(); } if(page === 'pests') initPestsPage(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    window.addEventListener('hashchange', () => {
+        const page = location.hash.replace('#', '') || 'home';
+        renderPage(page);
+    });
+
+    renderPage(location.hash.replace('#', '') || 'home');
+</script>
+</body>
+</html>
